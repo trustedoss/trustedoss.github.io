@@ -208,7 +208,8 @@ stages:
   - secret-scan
   - code-scan
   - build-scan
-  - dast
+  # Naming a stage 'dast' makes pipeline creation fail on some GitLab instances
+  - dast-test
 
 variables:
   IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA
@@ -275,7 +276,7 @@ container-security:
     - if: $CI_COMMIT_BRANCH == "main"
 
 dast:
-  stage: dast
+  stage: dast-test
   image: ghcr.io/zaproxy/zaproxy:stable
   script:
     # DAST runs against a deployed environment (do not start the app inside the CI job)
@@ -320,5 +321,6 @@ Simply reporting "vulnerability found" leaves developers unsure what to do.
 
 ## Next steps
 
+- (Optional) Collect scan results in TRUSCA: [Upload scan results to TRUSCA](./trusca-upload)
 - Continuous monitoring and automated patching after deployment: [Monitoring and Automated Remediation](./monitoring)
 - ISO/IEC 18974 requirements mapping: [ISO Standard Mapping](./iso-mapping)

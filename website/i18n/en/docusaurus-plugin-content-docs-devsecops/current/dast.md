@@ -229,3 +229,4 @@ The ZAP report (zap-report.html) already includes priorities, so you can review 
 
 - Full security pipeline integration: [Pipeline Design](./pipeline-design)
 - Continuous security monitoring after deployment: [Monitoring and Automated Remediation](./monitoring)
+- (Optional) Send these results to TRUSCA: [Upload scan results to TRUSCA](./trusca-upload)

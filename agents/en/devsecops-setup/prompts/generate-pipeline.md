@@ -84,13 +84,14 @@ devsecops-schedule.yml (when a schedule is selected):
 
 ## GitLab CI generation rules
 
-stages: [secret-scan, code-scan, build-scan, dast]
+stages: [secret-scan, code-scan, build-scan, dast-test]
+(do not name a stage 'dast': pipeline creation fails on some GitLab instances)
 Place each domain in its stage:
 
 - secret-detection → secret-scan stage
 - sast, sca, iac → code-scan stage (in parallel)
 - container → build-scan stage
-- dast → dast stage
+- dast → dast-test stage
   rules: merge_request_event (jobs of the PR stage)
   CI_COMMIT_BRANCH == "main" (jobs of the merge stage)
 

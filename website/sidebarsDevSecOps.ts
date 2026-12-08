@@ -22,7 +22,12 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: '파이프라인',
-      items: ['pipeline-design', 'pipeline-security', 'monitoring'],
+      items: [
+        'pipeline-design',
+        'trusca-upload',
+        'pipeline-security',
+        'monitoring',
+      ],
     },
     {
       type: 'category',
