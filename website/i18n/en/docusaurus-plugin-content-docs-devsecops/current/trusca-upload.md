@@ -247,6 +247,7 @@ jobs:
 1. Register the four values under **Settings > CI/CD > Variables**. Leave the environment scope of `TRUSTEDOSS_API_URL` and `TRUSTEDOSS_PROJECT_ID` at all (`*`). The two keys need the environment scopes below. Without a scope, every job in the pipeline receives them.
    - `TRUSTEDOSS_API_KEY`: environment scope `trusca-upload`, **Masked**. If MR pipelines run on unprotected branches, do not mark it Protected.
    - `TRUSTEDOSS_BASELINE_API_KEY`: environment scope `trusca-baseline`, **Protected** and **Masked**. Protect the default branch.
+   - `STAGING_URL`: the address of the deployed environment DAST scans (e.g. `https://staging.example.com`). Leave its environment scope at all (`*`). It is the same variable the `dast` job in [Pipeline Design](./pipeline-design) uses.
 2. With the `.gitlab-ci.yml` from [Pipeline Design](./pipeline-design#gitlab-ci-integration-pipeline), add the file below. It uses the `stages` and the `dast` job of that file.
 
 The upload jobs need GitLab Runner 17.3 or later. The file below declares `environment` on the two upload jobs only. If the remote `include` cannot be fetched, GitLab creates no pipeline at all, including your existing gates.
@@ -344,7 +345,7 @@ trusca-scan-iac:
 
 trusca-scan-dast:
   extends: .trusca-scan
-  stage: dast
+  stage: dast-test
   needs:
     - job: dast # run after the deployed environment check
       artifacts: false

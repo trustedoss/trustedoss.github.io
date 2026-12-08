@@ -82,13 +82,14 @@ devsecops-schedule.yml (스케줄 선택 시):
 
 ## GitLab CI 생성 규칙
 
-stages: [secret-scan, code-scan, build-scan, dast]
+stages: [secret-scan, code-scan, build-scan, dast-test]
+(스테이지 이름 'dast'는 GitLab에 따라 파이프라인 생성이 실패하므로 쓰지 않는다)
 각 domain을 해당 stage에 배치:
 
 - secret-detection → secret-scan stage
 - sast·sca·iac → code-scan stage (병렬)
 - container → build-scan stage
-- dast → dast stage
+- dast → dast-test stage
   rules: merge_request_event (PR 단계 job)
   CI_COMMIT_BRANCH == "main" (merge 단계 job)
 

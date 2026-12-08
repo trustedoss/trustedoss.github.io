@@ -208,7 +208,8 @@ stages:
   - secret-scan
   - code-scan
   - build-scan
-  - dast
+  # Naming a stage 'dast' makes pipeline creation fail on some GitLab instances
+  - dast-test
 
 variables:
   IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA
@@ -275,7 +276,7 @@ container-security:
     - if: $CI_COMMIT_BRANCH == "main"
 
 dast:
-  stage: dast
+  stage: dast-test
   image: ghcr.io/zaproxy/zaproxy:stable
   script:
     # DAST runs against a deployed environment (do not start the app inside the CI job)

@@ -247,6 +247,7 @@ jobs:
 1. **Settings > CI/CD > Variables**에 네 값을 등록합니다. `TRUSTEDOSS_API_URL`과 `TRUSTEDOSS_PROJECT_ID`는 환경 범위(Environment scope)를 전체(`*`)로 둡니다. 두 키는 환경 범위를 아래처럼 지정해야 합니다. 범위를 지정하지 않으면 파이프라인의 모든 잡이 키를 받습니다.
    - `TRUSTEDOSS_API_KEY`: 환경 범위 `trusca-upload`, **Masked**. MR 파이프라인이 보호되지 않은 브랜치에서 돈다면 Protected로 두지 않습니다.
    - `TRUSTEDOSS_BASELINE_API_KEY`: 환경 범위 `trusca-baseline`, **Protected**와 **Masked**. 기본 브랜치를 보호합니다.
+   - `STAGING_URL`: DAST가 검사할 배포 환경 주소(예: `https://staging.example.com`). 환경 범위는 전체(`*`)로 둡니다. [파이프라인 설계](./pipeline-design)의 `dast` 잡과 같은 변수입니다.
 2. [파이프라인 설계](./pipeline-design#gitlab-ci-통합-파이프라인)의 `.gitlab-ci.yml`을 쓰는 상태에서 아래 파일을 추가합니다. `stages`와 `dast` 잡은 그 파일의 것을 씁니다.
 
 업로드 잡에는 GitLab Runner 17.3 이상이 필요합니다. 아래 파일은 두 업로드 잡에만 `environment`를 선언합니다. 원격 `include`를 가져오지 못하면 기존 게이트를 포함한 파이프라인 전체가 생성되지 않습니다.
@@ -344,7 +345,7 @@ trusca-scan-iac:
 
 trusca-scan-dast:
   extends: .trusca-scan
-  stage: dast
+  stage: dast-test
   needs:
     - job: dast # 배포 환경 검사 뒤에 실행
       artifacts: false

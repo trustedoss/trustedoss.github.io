@@ -209,7 +209,8 @@ stages:
   - secret-scan
   - code-scan
   - build-scan
-  - dast
+  # 스테이지 이름을 'dast'로 하면 GitLab에 따라 파이프라인 생성이 실패합니다
+  - dast-test
 
 variables:
   IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA
@@ -276,7 +277,7 @@ container-security:
     - if: $CI_COMMIT_BRANCH == "main"
 
 dast:
-  stage: dast
+  stage: dast-test
   image: ghcr.io/zaproxy/zaproxy:stable
   script:
     # DAST는 배포된 환경을 대상으로 실행 (CI 잡 안에서 앱을 직접 띄우지 않음)
