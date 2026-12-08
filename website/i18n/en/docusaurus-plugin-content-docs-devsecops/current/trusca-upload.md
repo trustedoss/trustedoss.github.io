@@ -16,9 +16,10 @@ If you do not use TRUSCA, skip this page. The workflows in [Pipeline Design](./p
 
 Gating scans use severity filters and exception files (`.grype.yaml`, `.trivyignore` and so on). Uploading that output could make a finding look resolved just because an exception was added. The upload scans therefore work like this.
 
-- They scan everything, without severity filters or ignore files. Semgrep `nosemgrep` and Checkov skip comments stay, because they are recorded as suppressions in the result.
+- They use no severity filter, and do not apply the repository's exception files (`.grype.yaml`, `.trivyignore`, `.gitleaksignore`, `.semgrepignore`, `.checkov.yaml`). Semgrep `nosemgrep` and Checkov skip comments stay, because they are recorded as suppressions in the result.
+- Each tool's own default exclusions remain. For example, without a `.semgrepignore`, Semgrep 1.187.0 does not scan `test/`, `tests/`, `testsuite/`, `*_test.go`, `build/`, `dist/`, `vendor/`, `node_modules/`, `*.min.js` and a few others. Do not read an upload as a scan of the whole repository.
 - Tool versions are pinned. When a version changes, a result that disappears cannot be told apart from a fixed one.
-- Scan jobs get no API key. Only the upload job uses one.
+- With the setup below, scan jobs receive no API key. Only the upload job uses one.
 - They add CI time.
 
 Exceptions kept in a tool's configuration file, such as an allowlist in `.gitleaks.toml`, still apply to the upload scans. Do not designate a baseline key for a check that has such settings.
@@ -33,6 +34,8 @@ Exceptions kept in a tool's configuration file, such as an allowlist in `.gitlea
 | `TRUSTEDOSS_BASELINE_API_KEY` | The key whose uploads count as evidence of resolution. Only default branch runs may read it |
 
 A Group Admin designates the baseline key for each check on the DevSecOps tab. A service account key is recommended.
+
+Anyone with push access to the repository can change the CI that runs on pull or merge requests and read `TRUSTEDOSS_API_KEY`. Use a key scoped to this one project (`project` scope).
 
 ## GitHub Actions
 
@@ -76,7 +79,7 @@ jobs:
       matrix:
         check: [secret_detection, sast, sca, container, iac]
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # secret detection reads the full history
           persist-credentials: false
@@ -86,7 +89,8 @@ jobs:
       - name: Prepare
         run: |
           rm -rf trustedoss-sarif && mkdir trustedoss-sarif
-          rm -f .gitleaksignore .semgrepignore .checkov.yaml .checkov.yml
+          rm -f .gitleaksignore .checkov.yaml .checkov.yml
+          find . -name .semgrepignore -not -path './.git/*' -delete
 
       - name: Secret detection
         if: matrix.check == 'secret_detection'
@@ -139,7 +143,7 @@ jobs:
             --soft-fail -o sarif --output-file-path /work
           cp "$work/results_sarif.sarif" trustedoss-sarif/iac.sarif
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: trusca-sarif-${{ matrix.check }}
           path: trustedoss-sarif/
@@ -150,7 +154,7 @@ jobs:
     runs-on: ubuntu-24.04
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Start application
@@ -187,10 +191,10 @@ jobs:
             zap.sh -cmd -autorun /zap/wrk/plan.yaml
           # ZAP appends .json to the file name.
           cp "$work/dast.sarif.json" trustedoss-sarif/dast.sarif
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: trusca-sarif-dast
-          path: trustedoss-sarif/
+          path: trustedoss-sarif/dast.sarif
 
   # Only this job, which checks nothing out, uses the keys.
   upload:
@@ -204,7 +208,7 @@ jobs:
       actions: read # creation time of the workflow run
     steps:
       - run: rm -rf trustedoss-sarif
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: trusca-sarif-*
           merge-multiple: true
@@ -240,10 +244,12 @@ jobs:
 
 ## GitLab CI
 
-1. Register the four values under **Settings > CI/CD > Variables**. Make `TRUSTEDOSS_BASELINE_API_KEY` **Protected** and **Masked**, and protect the default branch. If MR pipelines run on unprotected branches, do not mark `TRUSTEDOSS_API_KEY` as Protected.
+1. Register the four values under **Settings > CI/CD > Variables**. Leave the environment scope of `TRUSTEDOSS_API_URL` and `TRUSTEDOSS_PROJECT_ID` at all (`*`). The two keys need the environment scopes below. Without a scope, every job in the pipeline receives them.
+   - `TRUSTEDOSS_API_KEY`: environment scope `trusca-upload`, **Masked**. If MR pipelines run on unprotected branches, do not mark it Protected.
+   - `TRUSTEDOSS_BASELINE_API_KEY`: environment scope `trusca-baseline`, **Protected** and **Masked**. Protect the default branch.
 2. With the `.gitlab-ci.yml` from [Pipeline Design](./pipeline-design#gitlab-ci-integration-pipeline), add the file below. It uses the `stages` and the `dast` job of that file.
 
-The upload jobs need GitLab Runner 17.3 or later.
+The upload jobs need GitLab Runner 17.3 or later. The file below declares `environment` on the two upload jobs only. If the remote `include` cannot be fetched, GitLab creates no pipeline at all, including your existing gates.
 
 ```yaml
 # .gitlab/trusca-sarif.yml
@@ -265,7 +271,8 @@ include:
   before_script:
     # Recreate the result folder, so a committed file is never uploaded.
     - rm -rf trustedoss-sarif && mkdir trustedoss-sarif
-    - rm -f .gitleaksignore .semgrepignore .checkov.yaml .checkov.yml
+    - rm -f .gitleaksignore .checkov.yaml .checkov.yml
+    - find . -name .semgrepignore -not -path './.git/*' -delete
   script: [] # Each job defines its own
   artifacts:
     paths: [trustedoss-sarif/]
@@ -300,7 +307,8 @@ trusca-scan-sca:
     - apt-get update -qq && apt-get install -y -qq curl ca-certificates
     - curl -sSfL https://get.anchore.io/syft | sh -s -- -b /usr/local/bin v1.57.2
     - curl -sSfL https://get.anchore.io/grype | sh -s -- -b /usr/local/bin v0.121.0
-    - syft dir:. -o cyclonedx-json=/tmp/sbom.cdx.json
+    # Run outside the repository so settings such as .syft.yaml are not loaded.
+    - cd /tmp && syft dir:"$CI_PROJECT_DIR" -o cyclonedx-json=/tmp/sbom.cdx.json
     # Run outside the repository so .grype.yaml is not read.
     - cd /tmp && grype sbom:/tmp/sbom.cdx.json --by-cve
       -o sarif="$CI_PROJECT_DIR/trustedoss-sarif/sca.sarif"
@@ -378,6 +386,9 @@ trusca-scan-dast:
 # Merge requests: the ordinary upload key
 trusca-sarif:
   extends: .trustedoss-sarif
+  environment:
+    name: trusca-upload
+    action: access
   rules:
     - if: $TRUSTEDOSS_API_URL == null || $TRUSTEDOSS_API_URL == ""
       when: never
@@ -387,6 +398,9 @@ trusca-sarif:
 # Default branch: the baseline key
 trusca-sarif-baseline:
   extends: .trustedoss-sarif-baseline
+  environment:
+    name: trusca-baseline
+    action: access
   rules:
     - if: $TRUSTEDOSS_API_URL == null || $TRUSTEDOSS_API_URL == ""
       when: never

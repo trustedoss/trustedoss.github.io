@@ -16,9 +16,10 @@ TRUSCA를 쓰지 않으면 이 페이지는 건너뛰어도 됩니다. [파이�
 
 차단용 검사는 심각도 필터와 예외 파일(`.grype.yaml`, `.trivyignore` 등)을 씁니다. 이 출력을 그대로 올리면 예외를 추가한 것만으로 결과가 해결된 것처럼 보일 수 있습니다. 그래서 업로드용 검사는 다음과 같이 돌립니다.
 
-- 심각도 필터와 무시 파일 없이 전체를 검사합니다. Semgrep의 `nosemgrep`과 Checkov의 skip 주석은 결과에 억제 표시로 남으므로 그대로 둡니다.
+- 심각도 필터를 쓰지 않고, 저장소의 예외 파일(`.grype.yaml`, `.trivyignore`, `.gitleaksignore`, `.semgrepignore`, `.checkov.yaml`)을 적용하지 않습니다. Semgrep의 `nosemgrep`과 Checkov의 skip 주석은 결과에 억제 표시로 남으므로 그대로 둡니다.
+- 도구 자체의 기본 제외는 남습니다. 예를 들어 Semgrep 1.187.0은 `.semgrepignore`가 없으면 `test/`, `tests/`, `testsuite/`, `*_test.go`, `build/`, `dist/`, `vendor/`, `node_modules/`, `*.min.js` 등을 검사하지 않습니다. 업로드 결과를 저장소 전체를 검사한 결과로 보면 안 됩니다.
 - 도구 버전을 고정합니다. 버전이 바뀌면 사라진 결과가 수정된 것인지 판단할 수 없습니다.
-- 검사 잡에는 API 키를 주지 않고, 업로드만 하는 잡에서 키를 씁니다.
+- 아래 설정대로 하면 검사 잡에는 API 키가 전달되지 않고, 업로드만 하는 잡에서 키를 씁니다.
 - 검사 시간이 그만큼 늘어납니다.
 
 `.gitleaks.toml`의 허용 목록처럼 도구 설정 파일에 넣은 예외는 업로드용 검사에도 적용됩니다. 그런 설정이 있는 검사에는 근거 키를 지정하지 않는 편이 안전합니다.
@@ -33,6 +34,8 @@ TRUSCA를 쓰지 않으면 이 페이지는 건너뛰어도 됩니다. [파이�
 | `TRUSTEDOSS_BASELINE_API_KEY` | 업로드가 해결 근거로 인정되는 키. 기본 브랜치 실행만 읽게 합니다 |
 
 근거 키는 TRUSCA의 DevSecOps 탭에서 Group Admin이 검사별로 지정합니다. 서비스 계정 키를 권장합니다.
+
+저장소에 push 권한이 있는 사람은 PR·MR에서 도는 CI 설정을 바꿔 `TRUSTEDOSS_API_KEY`를 읽을 수 있습니다. 이 프로젝트 하나로 범위를 제한한(`project` 범위) 키를 쓰세요.
 
 ## GitHub Actions
 
@@ -76,7 +79,7 @@ jobs:
       matrix:
         check: [secret_detection, sast, sca, container, iac]
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # 시크릿 탐지는 전체 이력을 봅니다
           persist-credentials: false
@@ -86,7 +89,8 @@ jobs:
       - name: Prepare
         run: |
           rm -rf trustedoss-sarif && mkdir trustedoss-sarif
-          rm -f .gitleaksignore .semgrepignore .checkov.yaml .checkov.yml
+          rm -f .gitleaksignore .checkov.yaml .checkov.yml
+          find . -name .semgrepignore -not -path './.git/*' -delete
 
       - name: Secret detection
         if: matrix.check == 'secret_detection'
@@ -139,7 +143,7 @@ jobs:
             --soft-fail -o sarif --output-file-path /work
           cp "$work/results_sarif.sarif" trustedoss-sarif/iac.sarif
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: trusca-sarif-${{ matrix.check }}
           path: trustedoss-sarif/
@@ -150,7 +154,7 @@ jobs:
     runs-on: ubuntu-24.04
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Start application
@@ -187,10 +191,10 @@ jobs:
             zap.sh -cmd -autorun /zap/wrk/plan.yaml
           # ZAP은 파일 이름 뒤에 .json 을 붙입니다.
           cp "$work/dast.sarif.json" trustedoss-sarif/dast.sarif
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: trusca-sarif-dast
-          path: trustedoss-sarif/
+          path: trustedoss-sarif/dast.sarif
 
   # 저장소를 체크아웃하지 않는 잡에서만 키를 씁니다.
   upload:
@@ -204,7 +208,7 @@ jobs:
       actions: read # 워크플로우 실행의 생성 시각
     steps:
       - run: rm -rf trustedoss-sarif
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: trusca-sarif-*
           merge-multiple: true
@@ -240,10 +244,12 @@ jobs:
 
 ## GitLab CI
 
-1. **Settings > CI/CD > Variables**에 위 네 값을 등록합니다. `TRUSTEDOSS_BASELINE_API_KEY`는 **Protected**와 **Masked**로 두고 기본 브랜치를 보호합니다. MR 파이프라인이 보호되지 않은 브랜치에서 돈다면 `TRUSTEDOSS_API_KEY`는 Protected로 두지 않습니다.
+1. **Settings > CI/CD > Variables**에 네 값을 등록합니다. `TRUSTEDOSS_API_URL`과 `TRUSTEDOSS_PROJECT_ID`는 환경 범위(Environment scope)를 전체(`*`)로 둡니다. 두 키는 환경 범위를 아래처럼 지정해야 합니다. 범위를 지정하지 않으면 파이프라인의 모든 잡이 키를 받습니다.
+   - `TRUSTEDOSS_API_KEY`: 환경 범위 `trusca-upload`, **Masked**. MR 파이프라인이 보호되지 않은 브랜치에서 돈다면 Protected로 두지 않습니다.
+   - `TRUSTEDOSS_BASELINE_API_KEY`: 환경 범위 `trusca-baseline`, **Protected**와 **Masked**. 기본 브랜치를 보호합니다.
 2. [파이프라인 설계](./pipeline-design#gitlab-ci-통합-파이프라인)의 `.gitlab-ci.yml`을 쓰는 상태에서 아래 파일을 추가합니다. `stages`와 `dast` 잡은 그 파일의 것을 씁니다.
 
-업로드 잡에는 GitLab Runner 17.3 이상이 필요합니다.
+업로드 잡에는 GitLab Runner 17.3 이상이 필요합니다. 아래 파일은 두 업로드 잡에만 `environment`를 선언합니다. 원격 `include`를 가져오지 못하면 기존 게이트를 포함한 파이프라인 전체가 생성되지 않습니다.
 
 ```yaml
 # .gitlab/trusca-sarif.yml
@@ -265,7 +271,8 @@ include:
   before_script:
     # 저장소에 커밋된 파일이 올라가지 않도록 결과 폴더를 새로 만듭니다.
     - rm -rf trustedoss-sarif && mkdir trustedoss-sarif
-    - rm -f .gitleaksignore .semgrepignore .checkov.yaml .checkov.yml
+    - rm -f .gitleaksignore .checkov.yaml .checkov.yml
+    - find . -name .semgrepignore -not -path './.git/*' -delete
   script: [] # 각 잡이 덮어씁니다
   artifacts:
     paths: [trustedoss-sarif/]
@@ -300,7 +307,8 @@ trusca-scan-sca:
     - apt-get update -qq && apt-get install -y -qq curl ca-certificates
     - curl -sSfL https://get.anchore.io/syft | sh -s -- -b /usr/local/bin v1.57.2
     - curl -sSfL https://get.anchore.io/grype | sh -s -- -b /usr/local/bin v0.121.0
-    - syft dir:. -o cyclonedx-json=/tmp/sbom.cdx.json
+    # 저장소 밖에서 실행해 .syft.yaml 같은 설정을 읽지 않게 합니다.
+    - cd /tmp && syft dir:"$CI_PROJECT_DIR" -o cyclonedx-json=/tmp/sbom.cdx.json
     # 저장소 밖에서 실행해 .grype.yaml 을 읽지 않게 합니다.
     - cd /tmp && grype sbom:/tmp/sbom.cdx.json --by-cve
       -o sarif="$CI_PROJECT_DIR/trustedoss-sarif/sca.sarif"
@@ -378,6 +386,9 @@ trusca-scan-dast:
 # 머지 리퀘스트: 일반 업로드 키
 trusca-sarif:
   extends: .trustedoss-sarif
+  environment:
+    name: trusca-upload
+    action: access
   rules:
     - if: $TRUSTEDOSS_API_URL == null || $TRUSTEDOSS_API_URL == ""
       when: never
@@ -387,6 +398,9 @@ trusca-sarif:
 # 기본 브랜치: 근거 키
 trusca-sarif-baseline:
   extends: .trustedoss-sarif-baseline
+  environment:
+    name: trusca-baseline
+    action: access
   rules:
     - if: $TRUSTEDOSS_API_URL == null || $TRUSTEDOSS_API_URL == ""
       when: never
