@@ -321,5 +321,6 @@ dast:
 
 ## 다음 단계
 
+- (선택) 검사 결과를 TRUSCA에 모으기: [TRUSCA에 검사 결과 올리기](./trusca-upload)
 - 배포 후 지속적 모니터링·자동 패치: [모니터링·자동 교정](./monitoring)
 - ISO/IEC 18974 요구사항 매핑: [ISO 표준 연계](./iso-mapping)

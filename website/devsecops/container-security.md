@@ -200,3 +200,4 @@ SCA, SAST, 시크릿, IaC 페이지가 제공하는 브라우저 결과 분석�
 - 인프라 코드 보안: [IaC 보안](./iac-security)
 - 전체 파이프라인 통합: [파이프라인 설계](./pipeline-design)
 - 배포 후 이미지 지속 모니터링: [모니터링·자동 교정](./monitoring)
+- (선택) 이 검사 결과를 TRUSCA에 올리기: [TRUSCA에 검사 결과 올리기](./trusca-upload)

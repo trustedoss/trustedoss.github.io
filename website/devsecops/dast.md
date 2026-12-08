@@ -229,3 +229,4 @@ ZAP 리포트(zap-report.html)는 우선순위가 표기되어 있어 그대로 
 
 - 전체 보안 파이프라인 통합: [파이프라인 설계](./pipeline-design)
 - 배포 후 지속적 보안 모니터링: [모니터링·자동 교정](./monitoring)
+- (선택) 이 검사 결과를 TRUSCA에 올리기: [TRUSCA에 검사 결과 올리기](./trusca-upload)

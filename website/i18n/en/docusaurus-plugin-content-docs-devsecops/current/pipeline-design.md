@@ -320,5 +320,6 @@ Simply reporting "vulnerability found" leaves developers unsure what to do.
 
 ## Next steps
 
+- (Optional) Collect scan results in TRUSCA: [Upload scan results to TRUSCA](./trusca-upload)
 - Continuous monitoring and automated patching after deployment: [Monitoring and Automated Remediation](./monitoring)
 - ISO/IEC 18974 requirements mapping: [ISO Standard Mapping](./iso-mapping)
