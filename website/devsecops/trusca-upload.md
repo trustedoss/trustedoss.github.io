@@ -8,6 +8,10 @@ sidebar_position: 9.5
 
 # TRUSCA에 검사 결과 올리기 (선택)
 
+:::note
+아래 샘플 잡은 아직 실제 GitHub·GitLab 러너에서 처음부터 끝까지 실행해 보지 않았습니다. 테스트 저장소에서 먼저 확인하세요.
+:::
+
 [TRUSCA](https://github.com/trustedoss/trusca)는 CI에서 실행한 여섯 가지 보안 검사의 결과를 프로젝트 화면에 모아 기록하는 오픈소스 포털입니다. 이 페이지는 검사 결과를 SARIF(Static Analysis Results Interchange Format) 2.1.0 파일로 만들어 TRUSCA 0.25.0 이상에 올리는 설정입니다.
 
 TRUSCA를 쓰지 않으면 이 페이지는 건너뛰어도 됩니다. [파이프라인 설계](./pipeline-design)의 워크플로우는 그대로이고, 아래 파일은 **따로 추가하는 업로드 전용 설정**입니다. 빌드 차단은 계속 기존 게이트가 맡고, `TRUSTEDOSS_API_URL`을 등록하지 않으면 아래 잡은 실행되지 않습니다.

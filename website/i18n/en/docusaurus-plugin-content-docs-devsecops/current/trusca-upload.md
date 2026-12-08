@@ -8,6 +8,10 @@ sidebar_position: 9.5
 
 # Upload scan results to TRUSCA (optional)
 
+:::note
+The sample jobs below have not yet been run end to end on a real GitHub or GitLab runner. Check them on a test repository first.
+:::
+
 [TRUSCA](https://github.com/trustedoss/trusca) is an open source portal that records the results of six security checks run in your CI. This page sets up the checks to write SARIF (Static Analysis Results Interchange Format) 2.1.0 files and upload them to TRUSCA 0.25.0 or later.
 
 If you do not use TRUSCA, skip this page. The workflows in [Pipeline Design](./pipeline-design) stay as they are, and the files below are **a separate, upload-only addition**. Your existing gates keep blocking builds, and the jobs below do not run unless `TRUSTEDOSS_API_URL` is set.
