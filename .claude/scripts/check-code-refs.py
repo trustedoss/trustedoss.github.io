@@ -135,7 +135,12 @@ def ref_exists(repo, tag):
         return None
     if proc.returncode:
         return None
-    pat = re.compile(rf"refs/(?:tags|heads)/{re.escape(tag)}$", re.M)
+    if re.fullmatch(r"[0-9a-f]{40}", tag):
+        # 커밋 SHA 고정은 태그나 브랜치가 그 커밋을 가리킬 때만 인정한다.
+        # annotated 태그의 커밋은 ^{} 줄에 나온다.
+        pat = re.compile(rf"^{tag}\trefs/(?:tags|heads)/", re.M)
+    else:
+        pat = re.compile(rf"refs/(?:tags|heads)/{re.escape(tag)}$", re.M)
     return bool(pat.search(proc.stdout))
 
 
