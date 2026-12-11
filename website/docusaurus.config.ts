@@ -32,6 +32,7 @@ const config: Config = {
     './modules/fonts.ts',
     './modules/goatcounter.ts',
     './modules/a11y.ts',
+    './modules/legacyPortalRedirect.ts',
   ],
   trailingSlash: false,
   scripts: [
