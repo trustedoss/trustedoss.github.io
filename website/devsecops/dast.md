@@ -126,9 +126,9 @@ Full Scan은 성격이 다릅니다. 아래 셋 중 앞의 둘은 대상이 읽�
 
 그래서 Full Scan은 스캔 전용 인스턴스에 겁니다. 데이터를 지우고 다시 만들 수 있고, 계정이 잠겨도 실제 사용자가 없고, 부하가 튀어도 아무도 불편하지 않은 환경이어야 합니다.
 
-### TRUSCA에 붙인 방식
+### BomLens Portal에 붙인 방식
 
-[TRUSCA](https://github.com/trustedoss/trusca)에는 Baseline만 먼저 붙였습니다. 워크플로는 [dast-baseline.yml](https://github.com/trustedoss/trusca/blob/main/.github/workflows/dast-baseline.yml)이고 매주 월요일에 돕니다. 대상 URL을 저장소 변수로 두어, 설정하지 않으면 아무것도 스캔하지 않고 통과합니다.
+[BomLens Portal](https://github.com/bomlens/bomlens-portal)에는 Baseline만 먼저 붙였습니다. 워크플로는 [dast-baseline.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/dast-baseline.yml)이고 매주 월요일에 돕니다. 대상 URL을 저장소 변수로 두어, 설정하지 않으면 아무것도 스캔하지 않고 통과합니다.
 
 데모 호스트가 `DEMO_READ_ONLY` 로 GET과 HEAD, OPTIONS 외의 요청을 거부하고 있어 쓰기 위험은 대부분 막혀 있었습니다. 그런데도 Full을 미룬 이유는 앞의 두 가지가 읽기 전용과 무관하게 남기 때문입니다. 조회만 해도 자원은 소모되고, 인증 시도는 잠금 정책을 건드립니다. 세 번째인 데이터 오염도 완전히 사라지지는 않습니다. 샌드박스 스캔을 허용하는 설정을 켜면 스캔 결과를 받아들이는(ingest) 경로가 열리기 때문입니다. Full은 스캔 전용 인스턴스가 생긴 뒤로 미뤘습니다.
 
@@ -229,4 +229,4 @@ ZAP 리포트(zap-report.html)는 우선순위가 표기되어 있어 그대로 
 
 - 전체 보안 파이프라인 통합: [파이프라인 설계](./pipeline-design)
 - 배포 후 지속적 보안 모니터링: [모니터링·자동 교정](./monitoring)
-- (선택) 이 검사 결과를 TRUSCA에 올리기: [TRUSCA에 검사 결과 올리기](./trusca-upload)
+- (선택) 이 검사 결과를 BomLens Portal에 올리기: [BomLens Portal에 검사 결과 올리기](./trusca-upload)

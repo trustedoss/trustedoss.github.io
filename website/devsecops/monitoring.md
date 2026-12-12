@@ -179,7 +179,7 @@ Dependabot과 Renovate는 매니페스트에 선언된 패키지를 갱신합니
 이때 `.trivyignore` 로 항목을 제외하는 것은 정당합니다. 다만 무엇을 왜 제외했는지 남지 않으면
 그냥 게이트를 끈 것과 구분되지 않습니다.
 
-[TRUSCA](https://github.com/trustedoss/trusca)의 `.trivyignore` 는 항목마다 아래를 요구합니다.
+[BomLens Portal](https://github.com/bomlens/bomlens-portal)의 `.trivyignore` 는 항목마다 아래를 요구합니다.
 
 - CVE 식별자와 해당 아티팩트, 그리고 스캐너가 보고한 경로
 - 업스트림 수정 상태 (미수정인지, 수정됐지만 번들에 아직 안 들어왔는지)
@@ -264,11 +264,11 @@ jobs:
 
 ## 실제 운영 사례
 
-TRUSCA 는 이 층을 세 갈래로 운영합니다.
+BomLens Portal 은 이 층을 세 갈래로 운영합니다.
 
-- [dependabot.yml](https://github.com/trustedoss/trusca/blob/main/.github/dependabot.yml): npm, pip, docker, github-actions 네 생태계의 여섯 항목을 덮습니다
-- [sca-self.yml](https://github.com/trustedoss/trusca/blob/main/.github/workflows/sca-self.yml): 매일 07:00 UTC 에 SBOM 을 다시 만들고 취약점을 재스캔합니다
-- [dogfood-scan.yml](https://github.com/trustedoss/trusca/blob/main/.github/workflows/dogfood-scan.yml): 자사 SCA 로 자기 저장소를 스캔합니다
+- [dependabot.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/dependabot.yml): npm, pip, docker, github-actions 네 생태계의 여섯 항목을 덮습니다
+- [sca-self.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/sca-self.yml): 매일 07:00 UTC 에 SBOM 을 다시 만들고 취약점을 재스캔합니다
+- [dogfood-scan.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/dogfood-scan.yml): 자사 SCA 로 자기 저장소를 스캔합니다
 
 마지막 워크플로우는 기본값이 advisory(비차단)이고 `fail_on_gate` 입력으로 차단을 켜도록
 설계돼 있습니다. 관측부터 시작해 차단으로 올리는 순서를 그대로 구현한 예입니다.

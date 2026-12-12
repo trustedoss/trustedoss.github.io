@@ -329,13 +329,13 @@ Claude Code 는 조직이 배포하는 관리 설정(`managed-settings.json`: ma
 표현되지 않습니다. 사람이 판단하는 절차이므로 규칙으로 적어 두고 결과를 PR 에 남기는 방식으로
 다룹니다.
 
-**실전 적용 사례(TRUSCA)**: MCP 서버를 아직 하나도 쓰지 않는 저장소가 이 형태를 어떻게
+**실전 적용 사례(BomLens Portal)**: MCP 서버를 아직 하나도 쓰지 않는 저장소가 이 형태를 어떻게
 적용했는지 보여 주는 예입니다. 서버가 없을 때 도입하는 편이 낫다는 판단이었습니다. 나중에
 서버를 붙이려는 시점에는 급하게 절차를 만들게 되기 때문입니다.
 
-- [.mcp.json](https://github.com/trustedoss/trusca/blob/main/.mcp.json) 이 비어 있는 채로
+- [.mcp.json](https://github.com/bomlens/bomlens-portal/blob/main/.mcp.json) 이 비어 있는 채로
   저장소에 들어 있습니다. 서버 추가가 개인 설정이 아니라 PR diff 가 되게 하는 것이 전부입니다.
-- [기여자 가이드](https://github.com/trustedoss/trusca/blob/main/docs-site/docs/contributor-guide/coding-standards.md)
+- [기여자 가이드](https://github.com/bomlens/bomlens-portal/blob/main/docs-site/docs/contributor-guide/coding-standards.md)
   의 "MCP servers and agent tools" 절이 서버를 들이기 전에 확인할 네 가지(출처, 도구 설명,
   데이터 반출 경로, 버전 고정)와 결과를 PR 에 남기는 절차를 담고 있습니다. 버전을 올릴 때
   도구 설명을 다시 읽으라는 항목, 에이전트 스킬과 IDE 확장을 분기에 한 번 다시 확인하라는

@@ -311,8 +311,8 @@ const config: Config = {
           position: 'left',
         },
         {
-          href: 'https://trustedoss.github.io/trusca/',
-          label: 'TRUSCA',
+          href: 'https://bomlens.github.io/bomlens-portal/',
+          label: 'BomLens Portal',
           position: 'right',
         },
         {
@@ -351,8 +351,8 @@ const config: Config = {
               to: '/reference/intro',
             },
             {
-              label: 'TRUSCA',
-              href: 'https://trustedoss.github.io/trusca/',
+              label: 'BomLens Portal',
+              href: 'https://bomlens.github.io/bomlens-portal/',
             },
           ],
         },

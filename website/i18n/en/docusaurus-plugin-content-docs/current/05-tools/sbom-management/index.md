@@ -108,8 +108,8 @@ step where the recipient cross-checks the contents against the actual compositio
 :::tip A published example: attach it as a release asset
 
 The lightest of the options above is to attach the SBOM file to the release itself. The open source
-project TRUSCA publishes a CycloneDX SBOM with every release: `trusca-0.20.1.cdx.json` on the
-[v0.20.1 release](https://github.com/trustedoss/trusca/releases/tag/v0.20.1).
+project BomLens Portal publishes a CycloneDX SBOM with every release: `trusca-0.20.1.cdx.json` on the
+[v0.20.1 release](https://github.com/bomlens/bomlens-portal/releases/tag/v0.20.1).
 
 Because the version and the file name map one to one, you can reconstruct what a given release
 contained, and customers can download it without asking. For a closed product, the same pattern
@@ -133,7 +133,7 @@ becomes your product's risk.
 
 To connect a received SBOM to vulnerability management, see
 [5.3 Vulnerability Analysis and Response](../vulnerability/index.md); for continuous operational
-verification, [TRUSCA](https://github.com/trustedoss/trusca) (a self-hosted SCA that ingests a
+verification, [BomLens Portal](https://github.com/bomlens/bomlens-portal) (a self-hosted SCA that ingests a
 received SBOM, scores its conformance, and tracks vulnerabilities) can help.
 
 ---

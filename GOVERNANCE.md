@@ -19,7 +19,7 @@ Trusted OSS는 이름 하나로 여러 프로젝트를 묶습니다. 아래 프�
 | --------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------- |
 | Trusted OSS 가이드    | [trustedoss.github.io](https://github.com/trustedoss/trustedoss.github.io)       | ISO/IEC 5230·18974 가이드와 브라우저 기반 도구          |
 | Trusted OSS Agent     | [trustedoss-agents](https://github.com/trustedoss/trustedoss-agents)             | 인증 산출물을 생성하는 Claude Code 에이전트             |
-| TRUSCA                | [trusca](https://github.com/trustedoss/trusca)                                   | 취약점·라이선스·SBOM 자체 호스팅 SCA 포털               |
+| BomLens Portal        | [bomlens-portal](https://github.com/bomlens/bomlens-portal)                      | 취약점·라이선스·SBOM 자체 호스팅 SCA 포털               |
 | AI 코딩 Best Practice | [ai-coding-best-practice](https://github.com/trustedoss/ai-coding-best-practice) | 가이드의 AI 코딩 5단계 전략을 파일로 구현한 참조 저장소 |
 
 AI 코딩 Best Practice 는 독립 제품이 아니라 가이드에 딸린 참조 구현입니다. 가이드의 서술과
@@ -82,7 +82,7 @@ document.
 | ----------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | Trusted OSS Guide       | [trustedoss.github.io](https://github.com/trustedoss/trustedoss.github.io)       | ISO/IEC 5230 and 18974 guides plus browser-based tools                   |
 | Trusted OSS Agent       | [trustedoss-agents](https://github.com/trustedoss/trustedoss-agents)             | Claude Code agents that generate conformance deliverables                |
-| TRUSCA                  | [trusca](https://github.com/trustedoss/trusca)                                   | Self-hosted SCA portal for vulnerabilities, licenses, SBOM               |
+| BomLens Portal          | [bomlens-portal](https://github.com/bomlens/bomlens-portal)                      | Self-hosted SCA portal for vulnerabilities, licenses, SBOM               |
 | AI Coding Best Practice | [ai-coding-best-practice](https://github.com/trustedoss/ai-coding-best-practice) | Reference repository implementing the guide's 5-stage AI coding strategy |
 
 AI Coding Best Practice is not a standalone product but a reference implementation that belongs

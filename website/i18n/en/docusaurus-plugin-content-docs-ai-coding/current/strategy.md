@@ -53,7 +53,7 @@ This approach places common rule files such as CLAUDE.md, .cursor/rules, and AGE
 
 If your agents call external tools over MCP, rule internalization needs tool-side controls alongside it. See [Agent and MCP Tool Governance](./agent-governance).
 
-**In practice (TRUSCA)**: rather than leaving a rule as a sentence, each rule gets a small tool that
+**In practice (BomLens Portal)**: rather than leaving a rule as a sentence, each rule gets a small tool that
 checks it, and that tool runs at two moments: when a file is edited and when it is merged. Korean
 translationese (`tools/ko-style`), em dash usage (`tools/em-dash`) and licence headers
 (`tools/license-header`) all take this shape.
@@ -98,17 +98,17 @@ AI coding tools frequently insert hardcoded values into code, so **secret detect
 - [DevSecOps: Secret Detection](/en/devsecops/secret-detection) · [SAST](/en/devsecops/sast) · [SCA](/en/devsecops/sca) · [Container Security](/en/devsecops/container-security) · [IaC Security](/en/devsecops/iac-security)
 - [Organization-wide Pipeline Design](/en/devsecops/pipeline-design)
 
-**In practice (TRUSCA)**: an Apache-2.0 open source SCA project runs this level today. The
+**In practice (BomLens Portal)**: an Apache-2.0 open source SCA project runs this level today. The
 workflow files are open to read.
 
-| Area             | Workflow                                                                                              | How it runs                                                                     |
-| ---------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Secret detection | [secret-scan.yml](https://github.com/trustedoss/trusca/blob/main/.github/workflows/secret-scan.yml)   | Gitleaks, hard fail on any leak                                                 |
-| SAST             | [sast.yml](https://github.com/trustedoss/trusca/blob/main/.github/workflows/sast.yml)                 | bandit (High) + semgrep (ERROR), hard fail                                      |
-| SAST             | [codeql.yml](https://github.com/trustedoss/trusca/blob/main/.github/workflows/codeql.yml)             | CodeQL static analysis                                                          |
-| SCA              | [sca-self.yml](https://github.com/trustedoss/trusca/blob/main/.github/workflows/sca-self.yml)         | cdxgen SBOM then Trivy scan, daily                                              |
-| Container        | [ci.yml](https://github.com/trustedoss/trusca/blob/main/.github/workflows/ci.yml)                     | image-scan job, Trivy, hard fail on HIGH and CRITICAL                           |
-| IaC security     | [iac-security.yml](https://github.com/trustedoss/trusca/blob/main/.github/workflows/iac-security.yml) | Helm chart and Dockerfiles through Trivy config, hard fail on CRITICAL and HIGH |
+| Area             | Workflow                                                                                                   | How it runs                                                                     |
+| ---------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Secret detection | [secret-scan.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/secret-scan.yml)   | Gitleaks, hard fail on any leak                                                 |
+| SAST             | [sast.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/sast.yml)                 | bandit (High) + semgrep (ERROR), hard fail                                      |
+| SAST             | [codeql.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/codeql.yml)             | CodeQL static analysis                                                          |
+| SCA              | [sca-self.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/sca-self.yml)         | cdxgen SBOM then Trivy scan, daily                                              |
+| Container        | [ci.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/ci.yml)                     | image-scan job, Trivy, hard fail on HIGH and CRITICAL                           |
+| IaC security     | [iac-security.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/iac-security.yml) | Helm chart and Dockerfiles through Trivy config, hard fail on CRITICAL and HIGH |
 
 Hard-failing on secrets and SAST, pinning tool versions, and verifying checksums are what a mature
 form of this level looks like.
@@ -116,7 +116,7 @@ form of this level looks like.
 Two of the tool choices differ from the table above. SCA runs on cdxgen and Trivy rather than syft
 and grype, and IaC runs on Trivy config rather than Checkov. Where the area of inspection is the
 same, matching the tool to what the organisation already operates is usually the better trade, and
-for TRUSCA that adds no new tool at all: Trivy is already the product's matching engine. How the
+for BomLens Portal that adds no new tool at all: Trivy is already the product's matching engine. How the
 IaC gate went from observing to blocking is written up in [IaC security](/en/devsecops/iac-security).
 
 ---
@@ -173,7 +173,7 @@ When multiple tools flag the same location, AI raises priority and alerts develo
 
 - [AI Security Code Review](./ai-security-review): Findings-driven implementation guide and GitHub Actions example
 
-**In practice (TRUSCA)**: [ai-review.yml](https://github.com/trustedoss/trusca/blob/main/.github/workflows/ai-review.yml) runs this level (added 2026-08).
+**In practice (BomLens Portal)**: [ai-review.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/ai-review.yml) runs this level (added 2026-08).
 Three design decisions are worth borrowing.
 
 - **It blocks nothing.** A comment in the file states it must never be added to branch protection:
@@ -190,7 +190,7 @@ AI actively explores the areas Stage 3 tools do not touch (business logic, edge-
 
 - [AI Fuzzing](./ai-fuzzing): tool combinations, workflow and script walkthrough, and adoption cautions
 
-A working example is `ai-fuzzing.yml` in [ai-coding-best-practice](https://github.com/trustedoss/ai-coding-best-practice/blob/main/.github/workflows/ai-fuzzing.yml). TRUSCA has no such stage because it is an SCA product and web app fuzzing does not fit it.
+A working example is `ai-fuzzing.yml` in [ai-coding-best-practice](https://github.com/trustedoss/ai-coding-best-practice/blob/main/.github/workflows/ai-fuzzing.yml). BomLens Portal has no such stage because it is an SCA product and web app fuzzing does not fit it.
 
 ### 4c. Agent and MCP Tool Governance
 
@@ -207,15 +207,15 @@ At this stage, SBOM is continuously scanned even after deployment, and patch PRs
 - [Continuous Monitoring & Auto-remediation](/en/devsecops/monitoring)
 - [DAST: Dynamic Analysis](/en/devsecops/dast)
 
-**In practice (TRUSCA)**:
+**In practice (BomLens Portal)**:
 
-| Component            | File                                                                                                    | What it does                                                             |
-| -------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Dependency updates   | [dependabot.yml](https://github.com/trustedoss/trusca/blob/main/.github/dependabot.yml)                 | npm, pip, docker, github-actions: four ecosystems, six entries           |
-| Scheduled scanning   | [sca-self.yml](https://github.com/trustedoss/trusca/blob/main/.github/workflows/sca-self.yml)           | Regenerates the SBOM and rescans daily at 07:00 UTC                      |
-| Dogfooding           | [dogfood-scan.yml](https://github.com/trustedoss/trusca/blob/main/.github/workflows/dogfood-scan.yml)   | Scans its own repository with its own SCA; advisory by default           |
-| Dynamic analysis     | [dast-baseline.yml](https://github.com/trustedoss/trusca/blob/main/.github/workflows/dast-baseline.yml) | ZAP baseline, weekly. With no target URL set it scans nothing and passes |
-| Offline verification | [airgap-scan.yml](https://github.com/trustedoss/trusca/blob/main/.github/workflows/airgap-scan.yml)     | Cuts the whole stack's egress and checks that a scan still completes     |
+| Component            | File                                                                                                         | What it does                                                             |
+| -------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| Dependency updates   | [dependabot.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/dependabot.yml)                 | npm, pip, docker, github-actions: four ecosystems, six entries           |
+| Scheduled scanning   | [sca-self.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/sca-self.yml)           | Regenerates the SBOM and rescans daily at 07:00 UTC                      |
+| Dogfooding           | [dogfood-scan.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/dogfood-scan.yml)   | Scans its own repository with its own SCA; advisory by default           |
+| Dynamic analysis     | [dast-baseline.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/dast-baseline.yml) | ZAP baseline, weekly. With no target URL set it scans nothing and passes |
+| Offline verification | [airgap-scan.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/airgap-scan.yml)     | Cuts the whole stack's egress and checks that a scan still completes     |
 
 `dogfood-scan.yml` defaults to non-blocking and turns blocking on through a `fail_on_gate` input:
 the same observe, then warn, then block progression this guide recommends.

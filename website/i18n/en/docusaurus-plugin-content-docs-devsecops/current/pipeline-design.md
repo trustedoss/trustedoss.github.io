@@ -50,17 +50,16 @@ The stage-2 scans can run in parallel to keep the overall time within 5 minutes.
 The `sca` job below uses syft and grype. To also produce a NOTICE file and a risk report in CI along with the SBOM, you can switch it to [BomLens](https://github.com/sktelecom/bomlens). A setup that keeps `.grype.yaml` exception handling is in [SCA: Using BomLens](./sca#using-bomlens), and a BomLens-only setup is in [Quick CI/CD in 30 minutes: Using BomLens](/en/ai-coding/cicd-quick#using-bomlens-optional). BomLens starts scan containers, so GitLab CI needs the `docker:dind` service, and the first run makes the SCA job take longer because of image downloads.
 :::
 
-### How one project splits it: TRUSCA
+### How one project splits it: BomLens Portal
 
-The open source project TRUSCA runs twenty-five workflows. Grouping them by trigger shows the intent.
+The open source project BomLens Portal runs twenty-seven workflows. Grouping them by trigger shows the intent.
 
-| When         | Workflow                                                                                                                                                                                                                                                                    | Purpose                          |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| PR           | [secret-scan](https://github.com/trustedoss/trusca/blob/main/.github/workflows/secret-scan.yml) · [sast](https://github.com/trustedoss/trusca/blob/main/.github/workflows/sast.yml) · [codeql](https://github.com/trustedoss/trusca/blob/main/.github/workflows/codeql.yml) | Fast blocking checks             |
-| PR           | [screenshot-size-gate](https://github.com/trustedoss/trusca/blob/main/.github/workflows/screenshot-size-gate.yml) · [ui-gates](https://github.com/trustedoss/trusca/blob/main/.github/workflows/ui-gates.yml)                                                               | Output quality gates             |
-| Nightly      | [sca-self](https://github.com/trustedoss/trusca/blob/main/.github/workflows/sca-self.yml) (07:00) · the e2e job in [ci](https://github.com/trustedoss/trusca/blob/main/.github/workflows/ci.yml) (04:00)                                                                    | Long-running full sweeps         |
-| Every 30 min | [demo-health-canary](https://github.com/trustedoss/trusca/blob/main/.github/workflows/demo-health-canary.yml)                                                                                                                                                               | Watching the live demo           |
-| Weekly       | [dogfood-scan](https://github.com/trustedoss/trusca/blob/main/.github/workflows/dogfood-scan.yml) (Sundays 07:00, also on demand)                                                                                                                                           | Scanning itself with its own SCA |
+| When    | Workflow                                                                                                                                                                                                                                                                                   | Purpose                          |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------- |
+| PR      | [secret-scan](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/secret-scan.yml) · [sast](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/sast.yml) · [codeql](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/codeql.yml) | Fast blocking checks             |
+| PR      | [screenshot-size-gate](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/screenshot-size-gate.yml) · [ui-gates](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/ui-gates.yml)                                                                    | Output quality gates             |
+| Nightly | [sca-self](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/sca-self.yml) (07:00) · the e2e job in [ci](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/ci.yml) (04:00)                                                                         | Long-running full sweeps         |
+| Weekly  | [dogfood-scan](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/dogfood-scan.yml) (Sundays 07:00, also on demand)                                                                                                                                                     | Scanning itself with its own SCA |
 
 The important decision is **what was kept out of the PR**. Only checks that finish in a couple of
 minutes (secrets, SAST) gate the pull request; SBOM regeneration and end-to-end tests moved to the
@@ -321,6 +320,6 @@ Simply reporting "vulnerability found" leaves developers unsure what to do.
 
 ## Next steps
 
-- (Optional) Collect scan results in TRUSCA: [Upload scan results to TRUSCA](./trusca-upload)
+- (Optional) Collect scan results in BomLens Portal: [Upload scan results to BomLens Portal](./trusca-upload)
 - Continuous monitoring and automated patching after deployment: [Monitoring and Automated Remediation](./monitoring)
 - ISO/IEC 18974 requirements mapping: [ISO Standard Mapping](./iso-mapping)

@@ -54,7 +54,7 @@ build time. It covers more than 30 ecosystems and emits CycloneDX directly.
 npx @cyclonedx/cdxgen@latest -o sbom.cdx.json
 ```
 
-TRUSCA uses cdxgen as its generator. Which one to choose comes down to whether your build resolves
+BomLens Portal uses cdxgen as its generator. Which one to choose comes down to whether your build resolves
 dependencies at install time (syft is enough) or at build time (cdxgen recovers what syft loses).
 
 ---
@@ -257,7 +257,7 @@ trivy sbom sbom.cdx.json
 trivy fs --scanners vuln,license .
 ```
 
-TRUSCA uses Trivy as its matching engine, which is why its findings carry EPSS and KEV alongside
+BomLens Portal uses Trivy as its matching engine, which is why its findings carry EPSS and KEV alongside
 CVSS.
 
 ---
@@ -407,7 +407,7 @@ It calls the Anthropic API directly from your browser. Enter your own [Anthropic
 
 ## In Practice
 
-TRUSCA's [sca-self.yml](https://github.com/trustedoss/trusca/blob/main/.github/workflows/sca-self.yml) generates a CycloneDX SBOM with cdxgen and then scans it
+BomLens Portal's [sca-self.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/sca-self.yml) generates a CycloneDX SBOM with cdxgen and then scans it
 with Trivy, on a daily schedule. Both tools are installed at pinned versions with checksum
 verification.
 
@@ -444,13 +444,13 @@ The agent automatically performs the following:
 - Container image vulnerabilities: [Container Security](./container-security)
 - Continuous post-deployment monitoring: [Monitoring & Auto-Remediation](./monitoring)
 - ISO/IEC 18974 alignment: [ISO Standard Mapping](./iso-mapping)
-- (Optional) Send these results to TRUSCA: [Upload scan results to TRUSCA](./trusca-upload)
+- (Optional) Send these results to BomLens Portal: [Upload scan results to BomLens Portal](./trusca-upload)
 
 :::tip Need an SCA engine you run every day?
-The analyzer above is for one-off checks. If your whole team needs a continuously running, self-hosted SCA, move on to [TRUSCA](https://trustedoss.github.io/trusca/), an Apache-2.0 tool that manages vulnerabilities (CVEs), license compliance, and SBOMs in one UI.
+The analyzer above is for one-off checks. If your whole team needs a continuously running, self-hosted SCA, move on to [BomLens Portal](https://bomlens.github.io/bomlens-portal/), an Apache-2.0 tool that manages vulnerabilities (CVEs), license compliance, and SBOMs in one UI.
 
-- Try it yourself: [TRUSCA repository](https://github.com/trustedoss/trusca) (Docker Compose or Helm deployment)
+- Try it yourself: [BomLens Portal repository](https://github.com/bomlens/bomlens-portal) (Docker Compose or Helm deployment)
 - It is a path to a continuously operated SCA where budget, staffing, or an air-gapped network constrain the options.
 
-The TRUSCA portal links a hosted demo instance you can open. The demo is for looking around, so run it in your own environment with the guide above for real use.
+There is also a [read-only demo](https://bomlens.github.io/bomlens-portal/demo/) that opens in your browser. The demo is for looking around, so run it in your own environment with the guide above for real use.
 :::

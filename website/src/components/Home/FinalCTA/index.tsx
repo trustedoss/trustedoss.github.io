@@ -44,9 +44,9 @@ function FinalCTA() {
               인증 이후 취약점·라이선스·SBOM을 상시 모니터링하고 싶다면
             </Translate>{' '}
             <Link
-              href="https://trustedoss.github.io/trusca/"
+              href="https://bomlens.github.io/bomlens-portal/"
               className={styles.noteLink}>
-              TRUSCA
+              BomLens Portal
             </Link>
             <Translate id="homepage.finalcta.note.suffix">
               를 확인하세요.
