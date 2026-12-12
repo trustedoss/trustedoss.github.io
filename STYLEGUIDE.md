@@ -135,7 +135,7 @@ trustedoss 문서 작성 시 따르는 규칙입니다.
 
 `Trusted OSS` 는 이니셔티브 이름이며 본문에서 항상 띄어 씁니다. `TrustedOSS` 로 붙여 쓰지 않습니다.
 구성 프로젝트 이름은 `Trusted OSS 가이드`(영문 `Trusted OSS Guide`), `Trusted OSS Agent`,
-`TRUSCA` 입니다. Agent 는 단수형으로 씁니다.
+`BomLens Portal` 입니다. Agent 는 단수형으로 씁니다.
 
 | 구분        | 표기                                  | 쓰는 자리                            |
 | ----------- | ------------------------------------- | ------------------------------------ |
@@ -354,7 +354,7 @@ The following terms are always kept in their original form:
 
 `Trusted OSS` is the name of the initiative and is always written as two words in prose. Never
 write `TrustedOSS`. The projects under it are `Trusted OSS Guide`, `Trusted OSS Agent`, and
-`TRUSCA`. Agent stays singular.
+`BomLens Portal`. Agent stays singular.
 
 | Form              | Written as                            | Where it is used                          |
 | ----------------- | ------------------------------------- | ----------------------------------------- |

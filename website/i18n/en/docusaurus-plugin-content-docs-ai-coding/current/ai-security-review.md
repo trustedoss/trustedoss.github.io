@@ -411,8 +411,8 @@ The build does not fail. A developer reads the comment and decides.
 
 ## In practice
 
-[TRUSCA](https://github.com/trustedoss/trusca) runs this stage through
-[ai-review.yml](https://github.com/trustedoss/trusca/blob/main/.github/workflows/ai-review.yml).
+[BomLens Portal](https://github.com/bomlens/bomlens-portal) runs this stage through
+[ai-review.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/ai-review.yml).
 Where it differs from the example above is the interesting part.
 
 **Semgrep runs twice.** The blocking gate in `sast.yml` applies a severity filter and `--error`, so

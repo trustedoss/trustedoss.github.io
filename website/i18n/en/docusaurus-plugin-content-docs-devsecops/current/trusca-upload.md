@@ -1,20 +1,20 @@
 ---
 id: trusca-upload
-title: Upload scan results to TRUSCA (optional)
-sidebar_label: Upload to TRUSCA
-description: GitHub Actions and GitLab CI setup that sends secret detection, SAST, SCA, container, IaC and DAST results to TRUSCA as SARIF.
+title: Upload scan results to BomLens Portal (optional)
+sidebar_label: Upload to BomLens Portal
+description: GitHub Actions and GitLab CI setup that sends secret detection, SAST, SCA, container, IaC and DAST results to BomLens Portal as SARIF.
 sidebar_position: 9.5
 ---
 
-# Upload scan results to TRUSCA (optional)
+# Upload scan results to BomLens Portal (optional)
 
 :::note
 The sample jobs below have not yet been run end to end on a real GitHub or GitLab runner. Check them on a test repository first.
 :::
 
-[TRUSCA](https://github.com/trustedoss/trusca) is an open source portal that records the results of six security checks run in your CI. This page sets up the checks to write SARIF (Static Analysis Results Interchange Format) 2.1.0 files and upload them to TRUSCA 0.25.0 or later.
+[BomLens Portal](https://github.com/bomlens/bomlens-portal) is an open source portal that records the results of six security checks run in your CI. This page sets up the checks to write SARIF (Static Analysis Results Interchange Format) 2.1.0 files and upload them to BomLens Portal 0.25.0 or later.
 
-If you do not use TRUSCA, skip this page. The workflows in [Pipeline Design](./pipeline-design) stay as they are, and the files below are **a separate, upload-only addition**. Your existing gates keep blocking builds, and the jobs below do not run unless `TRUSTEDOSS_API_URL` is set.
+If you do not use BomLens Portal, skip this page. The workflows in [Pipeline Design](./pipeline-design) stay as they are, and the files below are **a separate, upload-only addition**. Your existing gates keep blocking builds, and the jobs below do not run unless `TRUSTEDOSS_API_URL` is set.
 
 ## Why the upload runs its own scans
 
@@ -32,7 +32,7 @@ Exceptions kept in a tool's configuration file, such as an allowlist in `.gitlea
 
 | Name                          | Value                                                                                       |
 | ----------------------------- | ------------------------------------------------------------------------------------------- |
-| `TRUSTEDOSS_API_URL`          | Address of your TRUSCA server (`https`)                                                     |
+| `TRUSTEDOSS_API_URL`          | Address of your BomLens Portal server (`https`)                                             |
 | `TRUSTEDOSS_PROJECT_ID`       | Project UUID, shown on the project's DevSecOps tab                                          |
 | `TRUSTEDOSS_API_KEY`          | A read-write API key, used by PR and MR runs                                                |
 | `TRUSTEDOSS_BASELINE_API_KEY` | The key whose uploads count as evidence of resolution. Only default branch runs may read it |
@@ -54,7 +54,7 @@ If your default branch is not `main`, change the `push` branch. Pull requests fr
 # .github/workflows/trusca-sarif.yml
 # Upload-only workflow. It never blocks a build.
 
-name: TRUSCA SARIF Upload
+name: BomLens Portal SARIF Upload
 
 on:
   pull_request:
@@ -217,7 +217,7 @@ jobs:
           pattern: trusca-sarif-*
           merge-multiple: true
           path: trustedoss-sarif
-      - name: Upload SARIF to TRUSCA
+      - name: Upload SARIF to BomLens Portal
         env:
           TRUSTEDOSS_API_URL: ${{ vars.TRUSTEDOSS_API_URL }}
           TRUSTEDOSS_PROJECT_ID: ${{ vars.TRUSTEDOSS_PROJECT_ID }}
@@ -226,8 +226,8 @@ jobs:
           TRUSTEDOSS_BASELINE_JOB: ${{ (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch || 'main') }}
           TRUSTEDOSS_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           GH_TOKEN: ${{ github.token }}
-          # Upload script from TRUSCA v0.25.0
-          SCRIPT_URL: https://raw.githubusercontent.com/trustedoss/trusca/729e98bfb45b2714dfcd010141a96089064e6f89/templates/sarif-upload.sh
+          # Upload script from BomLens Portal v0.25.0
+          SCRIPT_URL: https://raw.githubusercontent.com/bomlens/bomlens-portal/729e98bfb45b2714dfcd010141a96089064e6f89/templates/sarif-upload.sh
           SCRIPT_SHA256: d67763c1c8d1f26fe05bfd4c534a8a08677933474e9b3172ad4a21964ecd94cd
         run: |
           case "$GITHUB_EVENT_NAME" in
@@ -263,8 +263,8 @@ The upload jobs need GitLab Runner 17.3 or later. The file below declares `envir
 #     - local: .gitlab/trusca-sarif.yml
 
 include:
-  # Upload job definitions from TRUSCA v0.25.0
-  - remote: 'https://raw.githubusercontent.com/trustedoss/trusca/729e98bfb45b2714dfcd010141a96089064e6f89/templates/gitlab-ci.yml'
+  # Upload job definitions from BomLens Portal v0.25.0
+  - remote: 'https://raw.githubusercontent.com/bomlens/bomlens-portal/729e98bfb45b2714dfcd010141a96089064e6f89/templates/gitlab-ci.yml'
 
 # Scan jobs only produce results to upload. They never block a build.
 .trusca-scan:
@@ -417,5 +417,5 @@ trusca-sarif-baseline:
 
 - A refused upload does not fail the job. It leaves a warning in the log.
 - If you scan parts separately (a monorepo or a matrix), give each part its own `TRUSTEDOSS_SCAN_TARGET`.
-- For SCA you can also upload the SBOM and let TRUSCA match vulnerabilities. See [SBOM upload](https://trustedoss.github.io/trusca/docs/ci-integration/sbom-upload).
-- The full description of the settings is in the [TRUSCA SARIF upload guide](https://trustedoss.github.io/trusca/docs/ci-integration/sarif-upload).
+- For SCA you can also upload the SBOM and let BomLens Portal match vulnerabilities. See [SBOM upload](https://bomlens.github.io/bomlens-portal/docs/ci-integration/sbom-upload).
+- The full description of the settings is in the [BomLens Portal SARIF upload guide](https://bomlens.github.io/bomlens-portal/docs/ci-integration/sarif-upload).

@@ -169,8 +169,8 @@ secrets:
 
 ## 실제 운영 사례
 
-오픈소스 프로젝트 TRUSCA 는 빌드하는 워커 이미지를 Trivy 로 스캔합니다. 이 스캔은
-[ci.yml](https://github.com/trustedoss/trusca/blob/main/.github/workflows/ci.yml) 의 `image-scan` job 입니다. HIGH 또는 CRITICAL 이 나오면 빌드가 실패합니다.
+오픈소스 프로젝트 BomLens Portal 은 빌드하는 워커 이미지를 Trivy 로 스캔합니다. 이 스캔은
+[ci.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/ci.yml) 의 `image-scan` job 입니다. HIGH 또는 CRITICAL 이 나오면 빌드가 실패합니다.
 
 참고할 만한 두 가지가 있습니다. 예외는 `.trivyignore` 에 CVE 단위로 두되 **왜 도달 불가한지를
 함께 적고**, 그 항목들을 180일마다 또는 번들 도구의 다음 릴리스마다 재평가하도록 정책을 문서에
@@ -200,4 +200,4 @@ SCA, SAST, 시크릿, IaC 페이지가 제공하는 브라우저 결과 분석�
 - 인프라 코드 보안: [IaC 보안](./iac-security)
 - 전체 파이프라인 통합: [파이프라인 설계](./pipeline-design)
 - 배포 후 이미지 지속 모니터링: [모니터링·자동 교정](./monitoring)
-- (선택) 이 검사 결과를 TRUSCA에 올리기: [TRUSCA에 검사 결과 올리기](./trusca-upload)
+- (선택) 이 검사 결과를 BomLens Portal에 올리기: [BomLens Portal에 검사 결과 올리기](./trusca-upload)

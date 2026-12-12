@@ -76,10 +76,10 @@ const SIDES: Side[] = [
       }),
     ],
     link: {
-      href: 'https://trustedoss.github.io/trusca/',
+      href: 'https://bomlens.github.io/bomlens-portal/',
       label: translate({
         id: 'homepage.whykwg.toss.link',
-        message: '인증 이후 상시 모니터링이 필요하면 TRUSCA로',
+        message: '인증 이후 상시 모니터링이 필요하면 BomLens Portal로',
       }),
     },
   },

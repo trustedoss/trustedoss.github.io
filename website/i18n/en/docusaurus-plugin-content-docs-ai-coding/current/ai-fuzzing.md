@@ -71,13 +71,13 @@ it suggest that two endpoints have to be called in a particular order for the st
 Business-logic flaws remain the model's territory.
 
 So schema-based fuzzing does not replace 4b. It fills part of the gap 4b exists to close - and the
-part is not small. Applied to TRUSCA it selected 141 operations, generated roughly 1100 test cases
+part is not small. Applied to BomLens Portal it selected 141 operations, generated roughly 1100 test cases
 and surfaced 260 unique failures, mostly responses that did not match the schema, undocumented
 status codes, and requests accepted despite violating the schema.
 
 ### What got in the way
 
-Three things that actually blocked the work in TRUSCA. The workflow is [schemathesis-fuzz.yml](https://github.com/trustedoss/trusca/blob/main/.github/workflows/schemathesis-fuzz.yml), running weekly on Wednesdays.
+Three things that actually blocked the work in BomLens Portal. The workflow is [schemathesis-fuzz.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/schemathesis-fuzz.yml), running weekly on Wednesdays.
 
 **Schema version.** FastAPI emits OpenAPI 3.1. schemathesis 3.x will not read that schema at all
 without an experimental flag; it exits during loading. 4.x reads it normally.
@@ -90,7 +90,7 @@ way, check what a tool's defaults send and where before wiring it in.
 
 **The fuzzing account's permissions.** This is a policy decision, not a technical one. Run
 unauthenticated and nearly everything answers 401, so you see nothing. Grant administrative rights
-and the fuzzer reaches cross-tenant deletion paths. TRUSCA creates a fresh user per run, scoped to
+and the fuzzer reaches cross-tenant deletion paths. BomLens Portal creates a fresh user per run, scoped to
 administer only its own team, and the workflow asserts the account is not a superuser before
 handing it over. A 403 from an admin route is the authorization boundary working, not a finding.
 
@@ -101,7 +101,7 @@ making it non-blocking means swallowing the tool's exit status, then the job goe
 the tool died before reaching the API. The result reads "no failures", which is indistinguishable
 from passing.
 
-That happened three times while this workflow was being written in TRUSCA: a report file the
+That happened three times while this workflow was being written in BomLens Portal: a report file the
 container could not write, a schema version it would not read, and a command-line flag in the wrong
 format. All three produced a clean summary.
 

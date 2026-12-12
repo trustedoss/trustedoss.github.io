@@ -1,6 +1,6 @@
 ---
 title: About This Project
-description: Trusted OSS is an open source initiative that grew out of the OpenChain KWG community, made up of the Guide, the Agent, and TRUSCA.
+description: Trusted OSS is an open source initiative that grew out of the OpenChain KWG community, made up of the Guide, the Agent, and BomLens Portal.
 ---
 
 # About This Project
@@ -11,7 +11,7 @@ Trusted OSS is an open source initiative building the guides and tools needed to
 
 - Trusted OSS Guide, the site you are reading. A practical toolkit designed to help you complete self-certification for **ISO/IEC 5230** (license compliance) and **ISO/IEC 18974** (security assurance) from start to finish.
 - [Trusted OSS Agent](https://github.com/trustedoss/trustedoss-agents), Claude Code agents that progressively produce policies, organizational setup, processes, SBOMs, training materials, and certification deliverables tailored to your organization.
-- [TRUSCA](https://trustedoss.github.io/trusca/), a self-hosted SCA portal that manages vulnerabilities, licenses, and SBOMs in one UI.
+- [BomLens Portal](https://bomlens.github.io/bomlens-portal/), a self-hosted SCA portal that manages vulnerabilities, licenses, and SBOMs in one UI.
 
 Even practitioners with no prior open source governance experience can reach a self-certification declaration by following the guide with the agents alongside.
 

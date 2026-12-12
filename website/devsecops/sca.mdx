@@ -54,7 +54,7 @@ cdxgen 은 언어별 패키지 관리자를 통해 의존성을 해석합니다.
 npx @cyclonedx/cdxgen@latest -o sbom.cdx.json
 ```
 
-TRUSCA 는 생성기로 cdxgen 을 씁니다. 둘 중 무엇을 고를지는 빌드가 의존성을 설치 시점에
+BomLens Portal 은 생성기로 cdxgen 을 씁니다. 둘 중 무엇을 고를지는 빌드가 의존성을 설치 시점에
 확정하는지(syft 로 충분), 빌드 시점에 확정하는지(cdxgen 이 놓치는 것을 복원)로 갈립니다.
 
 ---
@@ -256,7 +256,7 @@ trivy sbom sbom.cdx.json
 trivy fs --scanners vuln,license .
 ```
 
-TRUSCA 는 대조 엔진으로 Trivy 를 씁니다. 탐지 결과에 CVSS 와 함께 EPSS, KEV 가 붙는 이유입니다.
+BomLens Portal 은 대조 엔진으로 Trivy 를 씁니다. 탐지 결과에 CVSS 와 함께 EPSS, KEV 가 붙는 이유입니다.
 
 ---
 
@@ -395,7 +395,7 @@ syft·trivy·cdxgen으로 생성한 SBOM 파일을 업로드하면
 
 ## 실제 운영 사례
 
-TRUSCA 의 [sca-self.yml](https://github.com/trustedoss/trusca/blob/main/.github/workflows/sca-self.yml) 은 cdxgen 으로 CycloneDX SBOM 을 생성한 뒤 Trivy 로
+BomLens Portal 의 [sca-self.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/sca-self.yml) 은 cdxgen 으로 CycloneDX SBOM 을 생성한 뒤 Trivy 로
 스캔하는 흐름을 매일 돌립니다. 도구를 버전 고정으로 설치하고 체크섬까지 확인합니다.
 
 PR 단계 검사와 별도로 스케줄 실행을 두는 이유는, 배포 시점에 없던 취약점이 나중에 공개되기
@@ -431,13 +431,13 @@ agent가 아래를 자동으로 수행합니다.
 - 컨테이너 이미지 취약점: [컨테이너 보안](./container-security)
 - 배포 후 지속 모니터링: [모니터링·자동 교정](./monitoring)
 - ISO/IEC 18974 연계: [ISO 표준 연계](./iso-mapping)
-- (선택) 이 검사 결과를 TRUSCA에 올리기: [TRUSCA에 검사 결과 올리기](./trusca-upload)
+- (선택) 이 검사 결과를 BomLens Portal에 올리기: [BomLens Portal에 검사 결과 올리기](./trusca-upload)
 
 :::tip 매일 돌리는 SCA 엔진이 필요하다면
-위 분석기는 한 번씩 결과를 확인하는 용도입니다. 팀 전체가 상시 운영하는 self-hosted SCA가 필요하면, 취약점(CVE)·라이선스·SBOM을 한 UI에서 관리하는 Apache-2.0 도구 [TRUSCA](https://trustedoss.github.io/trusca/)로 이어갈 수 있습니다.
+위 분석기는 한 번씩 결과를 확인하는 용도입니다. 팀 전체가 상시 운영하는 self-hosted SCA가 필요하면, 취약점(CVE)·라이선스·SBOM을 한 UI에서 관리하는 Apache-2.0 도구 [BomLens Portal](https://bomlens.github.io/bomlens-portal/)로 이어갈 수 있습니다.
 
-- 직접 띄워 보기: [TRUSCA 저장소](https://github.com/trustedoss/trusca) (Docker Compose 또는 Helm 배포)
+- 직접 띄워 보기: [BomLens Portal 저장소](https://github.com/bomlens/bomlens-portal) (Docker Compose 또는 Helm 배포)
 - 예산·인력·폐쇄망 제약이 있는 환경에서 상시 운영 SCA를 갖추는 경로입니다.
 
-TRUSCA 포털에서 공개 데모 인스턴스를 열어 볼 수 있습니다. 다만 데모는 화면을 둘러보는 용도이므로, 실제 운영은 위 가이드로 본인 환경에 띄워야 합니다.
+브라우저에서 바로 여는 [읽기 전용 데모](https://bomlens.github.io/bomlens-portal/demo/)도 있습니다. 다만 데모는 화면을 둘러보는 용도이므로, 실제 운영은 위 가이드로 본인 환경에 띄워야 합니다.
 :::

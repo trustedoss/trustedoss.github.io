@@ -407,8 +407,8 @@ AI 는 하나를 실제 취약점으로, 다른 하나를 오탐으로 갈랐고
 
 ## 실제 운영 사례
 
-[TRUSCA](https://github.com/trustedoss/trusca)가
-[ai-review.yml](https://github.com/trustedoss/trusca/blob/main/.github/workflows/ai-review.yml)로
+[BomLens Portal](https://github.com/bomlens/bomlens-portal)이
+[ai-review.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/ai-review.yml)로
 이 단계를 운영합니다. 위 예시와 다르게 처리한 지점이 참고할 만합니다.
 
 **Semgrep 을 두 번 돌립니다.** 차단 게이트인 `sast.yml` 의 Semgrep 은 심각도 필터를 걸고

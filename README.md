@@ -18,7 +18,7 @@
 
 Trusted OSS는 오픈소스 공급망을 관리하는 데 필요한 가이드와 도구를 만드는 오픈소스 이니셔티브입니다.
 이 저장소는 그중 가이드이고, 인증 산출물을 생성하는 [Trusted OSS Agent](https://github.com/trustedoss/trustedoss-agents)와
-자체 호스팅 SCA 포털 [TRUSCA](https://github.com/trustedoss/trusca)가 함께 있습니다.
+자체 호스팅 SCA 포털 [BomLens Portal](https://github.com/bomlens/bomlens-portal)이 함께 있습니다.
 구성은 [GOVERNANCE.md](./GOVERNANCE.md)에 정리돼 있습니다.
 
 ---
@@ -235,7 +235,7 @@ The web guide and browser-based tools are available at **[trustedoss.github.io/e
 Trusted OSS is an open source initiative building the guides and tools needed to manage an open
 source supply chain. This repository is the guide; alongside it are
 [Trusted OSS Agent](https://github.com/trustedoss/trustedoss-agents), which generates conformance
-deliverables, and [TRUSCA](https://github.com/trustedoss/trusca), a self-hosted SCA portal.
+deliverables, and [BomLens Portal](https://github.com/bomlens/bomlens-portal), a self-hosted SCA portal.
 See [GOVERNANCE.md](./GOVERNANCE.md) for how the projects fit together.
 
 ---

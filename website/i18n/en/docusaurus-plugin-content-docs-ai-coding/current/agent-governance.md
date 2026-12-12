@@ -356,13 +356,13 @@ Three of the nine controls do not reduce to a file: reviewing tool descriptions,
 path, and checking the provenance of tools and extensions. They stay written rules whose results
 belong in the PR.
 
-**In practice (TRUSCA)**: a repository that uses no MCP server at all, showing what this shape looks
+**In practice (BomLens Portal)**: a repository that uses no MCP server at all, showing what this shape looks
 like when adopted early. Early was the point: the alternative is inventing the procedure on the day
 someone wants a server.
 
-- [.mcp.json](https://github.com/trustedoss/trusca/blob/main/.mcp.json) sits in the repository,
+- [.mcp.json](https://github.com/bomlens/bomlens-portal/blob/main/.mcp.json) sits in the repository,
   empty. All it does is make adding a server a PR diff rather than a personal setting.
-- The [contributor guide](https://github.com/trustedoss/trusca/blob/main/docs-site/docs/contributor-guide/coding-standards.md)
+- The [contributor guide](https://github.com/bomlens/bomlens-portal/blob/main/docs-site/docs/contributor-guide/coding-standards.md)
   carries a section, "MCP servers and agent tools", with the four things to establish before a
   server lands (origin, tool descriptions, data egress, a pinned version) and the instruction to
   record the outcome in the pull request. Re-reading the tool descriptions when the pin moves, and

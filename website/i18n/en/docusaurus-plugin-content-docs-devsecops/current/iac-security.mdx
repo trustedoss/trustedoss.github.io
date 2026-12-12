@@ -178,7 +178,7 @@ metadata:
 :::warning A scan passing and a scan checking are two different things
 :::
 
-Once an IaC scan is wired up, the badge turns green. Whether that green means "no violations" or "nothing was examined" is not something the badge can tell you. What follows are four cases from adding scanning and a blocking gate to [TRUSCA](https://github.com/trustedoss/trusca) ([iac-security.yml](https://github.com/trustedoss/trusca/blob/main/.github/workflows/iac-security.yml), on Trivy config rather than Checkov). In the first three the scan result looked correct; in the fourth the setting itself was not what it appeared to be.
+Once an IaC scan is wired up, the badge turns green. Whether that green means "no violations" or "nothing was examined" is not something the badge can tell you. What follows are four cases from adding scanning and a blocking gate to [BomLens Portal](https://github.com/bomlens/bomlens-portal) ([iac-security.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/iac-security.yml), on Trivy config rather than Checkov). In the first three the scan result looked correct; in the fourth the setting itself was not what it appeared to be.
 
 ### Passing while scanning a chart that never rendered
 
@@ -222,7 +222,7 @@ n=$(jq --argjson sevs "$sevs" \
   '[.Results[]?.Misconfigurations[]? | select(.Severity as $s | $sevs | index($s))] | length' "$file")
 ```
 
-Fixing it is not where this ends. A gate passing with zero violations looks identical to a gate passing because its comparison broke. Only deliberately reviving a violation separates the two. In TRUSCA that meant rendering the chart with a securityContext removed and confirming side by side that the new condition counts 3 while the old one counts 0 on the same input.
+Fixing it is not where this ends. A gate passing with zero violations looks identical to a gate passing because its comparison broke. Only deliberately reviving a violation separates the two. In BomLens Portal that meant rendering the chart with a securityContext removed and confirming side by side that the new condition counts 3 while the old one counts 0 on the same input.
 
 ### A setting you think you turned off
 
@@ -336,4 +336,4 @@ The agent automatically performs the following:
 
 - Verify after deployment with dynamic analysis: [DAST](./dast)
 - Integrate the full pipeline: [Pipeline Design](./pipeline-design)
-- (Optional) Send these results to TRUSCA: [Upload scan results to TRUSCA](./trusca-upload)
+- (Optional) Send these results to BomLens Portal: [Upload scan results to BomLens Portal](./trusca-upload)

@@ -1,20 +1,20 @@
 ---
 id: trusca-upload
-title: TRUSCA에 검사 결과 올리기 (선택)
-sidebar_label: TRUSCA 결과 업로드
-description: 시크릿 탐지, SAST, SCA, 컨테이너, IaC, DAST 결과를 SARIF 형식으로 TRUSCA에 올리는 GitHub Actions·GitLab CI 설정입니다.
+title: BomLens Portal에 검사 결과 올리기 (선택)
+sidebar_label: BomLens Portal 결과 업로드
+description: 시크릿 탐지, SAST, SCA, 컨테이너, IaC, DAST 결과를 SARIF 형식으로 BomLens Portal에 올리는 GitHub Actions·GitLab CI 설정입니다.
 sidebar_position: 9.5
 ---
 
-# TRUSCA에 검사 결과 올리기 (선택)
+# BomLens Portal에 검사 결과 올리기 (선택)
 
 :::note
 아래 샘플 잡은 아직 실제 GitHub·GitLab 러너에서 처음부터 끝까지 실행해 보지 않았습니다. 테스트 저장소에서 먼저 확인하세요.
 :::
 
-[TRUSCA](https://github.com/trustedoss/trusca)는 CI에서 실행한 여섯 가지 보안 검사의 결과를 프로젝트 화면에 모아 기록하는 오픈소스 포털입니다. 이 페이지는 검사 결과를 SARIF(Static Analysis Results Interchange Format) 2.1.0 파일로 만들어 TRUSCA 0.25.0 이상에 올리는 설정입니다.
+[BomLens Portal](https://github.com/bomlens/bomlens-portal)은 CI에서 실행한 여섯 가지 보안 검사의 결과를 프로젝트 화면에 모아 기록하는 오픈소스 포털입니다. 이 페이지는 검사 결과를 SARIF(Static Analysis Results Interchange Format) 2.1.0 파일로 만들어 BomLens Portal 0.25.0 이상에 올리는 설정입니다.
 
-TRUSCA를 쓰지 않으면 이 페이지는 건너뛰어도 됩니다. [파이프라인 설계](./pipeline-design)의 워크플로우는 그대로이고, 아래 파일은 **따로 추가하는 업로드 전용 설정**입니다. 빌드 차단은 계속 기존 게이트가 맡고, `TRUSTEDOSS_API_URL`을 등록하지 않으면 아래 잡은 실행되지 않습니다.
+BomLens Portal을 쓰지 않으면 이 페이지는 건너뛰어도 됩니다. [파이프라인 설계](./pipeline-design)의 워크플로우는 그대로이고, 아래 파일은 **따로 추가하는 업로드 전용 설정**입니다. 빌드 차단은 계속 기존 게이트가 맡고, `TRUSTEDOSS_API_URL`을 등록하지 않으면 아래 잡은 실행되지 않습니다.
 
 ## 업로드용 검사를 따로 돌리는 이유
 
@@ -32,12 +32,12 @@ TRUSCA를 쓰지 않으면 이 페이지는 건너뛰어도 됩니다. [파이�
 
 | 이름                          | 값                                                               |
 | ----------------------------- | ---------------------------------------------------------------- |
-| `TRUSTEDOSS_API_URL`          | TRUSCA 서버 주소(`https`)                                        |
+| `TRUSTEDOSS_API_URL`          | BomLens Portal 서버 주소(`https`)                                |
 | `TRUSTEDOSS_PROJECT_ID`       | 프로젝트 UUID. 프로젝트의 DevSecOps 탭에 있습니다                |
 | `TRUSTEDOSS_API_KEY`          | 읽기·쓰기 API 키. PR·MR 실행이 씁니다                            |
 | `TRUSTEDOSS_BASELINE_API_KEY` | 업로드가 해결 근거로 인정되는 키. 기본 브랜치 실행만 읽게 합니다 |
 
-근거 키는 TRUSCA의 DevSecOps 탭에서 Group Admin이 검사별로 지정합니다. 서비스 계정 키를 권장합니다.
+근거 키는 BomLens Portal의 DevSecOps 탭에서 Group Admin이 검사별로 지정합니다. 서비스 계정 키를 권장합니다.
 
 저장소에 push 권한이 있는 사람은 PR·MR에서 도는 CI 설정을 바꿔 `TRUSTEDOSS_API_KEY`를 읽을 수 있습니다. 이 프로젝트 하나로 범위를 제한한(`project` 범위) 키를 쓰세요.
 
@@ -54,7 +54,7 @@ TRUSCA를 쓰지 않으면 이 페이지는 건너뛰어도 됩니다. [파이�
 # .github/workflows/trusca-sarif.yml
 # 업로드 전용 워크플로우입니다. 빌드를 차단하지 않습니다.
 
-name: TRUSCA SARIF Upload
+name: BomLens Portal SARIF Upload
 
 on:
   pull_request:
@@ -217,7 +217,7 @@ jobs:
           pattern: trusca-sarif-*
           merge-multiple: true
           path: trustedoss-sarif
-      - name: Upload SARIF to TRUSCA
+      - name: Upload SARIF to BomLens Portal
         env:
           TRUSTEDOSS_API_URL: ${{ vars.TRUSTEDOSS_API_URL }}
           TRUSTEDOSS_PROJECT_ID: ${{ vars.TRUSTEDOSS_PROJECT_ID }}
@@ -226,8 +226,8 @@ jobs:
           TRUSTEDOSS_BASELINE_JOB: ${{ (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch || 'main') }}
           TRUSTEDOSS_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           GH_TOKEN: ${{ github.token }}
-          # TRUSCA v0.25.0 의 업로드 스크립트
-          SCRIPT_URL: https://raw.githubusercontent.com/trustedoss/trusca/729e98bfb45b2714dfcd010141a96089064e6f89/templates/sarif-upload.sh
+          # BomLens Portal v0.25.0 의 업로드 스크립트
+          SCRIPT_URL: https://raw.githubusercontent.com/bomlens/bomlens-portal/729e98bfb45b2714dfcd010141a96089064e6f89/templates/sarif-upload.sh
           SCRIPT_SHA256: d67763c1c8d1f26fe05bfd4c534a8a08677933474e9b3172ad4a21964ecd94cd
         run: |
           case "$GITHUB_EVENT_NAME" in
@@ -263,8 +263,8 @@ jobs:
 #     - local: .gitlab/trusca-sarif.yml
 
 include:
-  # TRUSCA v0.25.0 의 업로드 잡 정의
-  - remote: 'https://raw.githubusercontent.com/trustedoss/trusca/729e98bfb45b2714dfcd010141a96089064e6f89/templates/gitlab-ci.yml'
+  # BomLens Portal v0.25.0 의 업로드 잡 정의
+  - remote: 'https://raw.githubusercontent.com/bomlens/bomlens-portal/729e98bfb45b2714dfcd010141a96089064e6f89/templates/gitlab-ci.yml'
 
 # 검사 잡은 업로드할 결과만 만듭니다. 빌드를 차단하지 않습니다.
 .trusca-scan:
@@ -417,5 +417,5 @@ trusca-sarif-baseline:
 
 - 업로드가 거절되어도 잡은 실패하지 않고 로그에 경고가 남습니다.
 - 모노레포나 매트릭스처럼 대상을 나눠 검사하면 갈래마다 `TRUSTEDOSS_SCAN_TARGET`을 다르게 지정합니다.
-- SCA는 SBOM을 올려 TRUSCA가 직접 취약점을 매칭하게 할 수도 있습니다. [SBOM 업로드](https://trustedoss.github.io/trusca/docs/ci-integration/sbom-upload)를 참고하세요.
-- 설정의 전체 설명은 [TRUSCA SARIF 업로드 문서](https://trustedoss.github.io/trusca/docs/ci-integration/sarif-upload)에 있습니다.
+- SCA는 SBOM을 올려 BomLens Portal이 직접 취약점을 매칭하게 할 수도 있습니다. [SBOM 업로드](https://bomlens.github.io/bomlens-portal/docs/ci-integration/sbom-upload)를 참고하세요.
+- 설정의 전체 설명은 [BomLens Portal SARIF 업로드 문서](https://bomlens.github.io/bomlens-portal/docs/ci-integration/sarif-upload)에 있습니다.

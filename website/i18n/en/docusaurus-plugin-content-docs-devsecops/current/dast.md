@@ -126,9 +126,9 @@ Full Scan is a different proposition. The first two of the following hold even w
 
 So a Full Scan belongs on a scan-only instance: somewhere data can be wiped and recreated, where a locked account belongs to nobody, and where a load spike inconveniences no one.
 
-### How this was set up in TRUSCA
+### How this was set up in BomLens Portal
 
-[TRUSCA](https://github.com/trustedoss/trusca) has Baseline only, for now. The workflow is [dast-baseline.yml](https://github.com/trustedoss/trusca/blob/main/.github/workflows/dast-baseline.yml), running weekly on Mondays. The target URL lives in a repository variable, so with nothing set the job scans nothing and passes.
+[BomLens Portal](https://github.com/bomlens/bomlens-portal) has Baseline only, for now. The workflow is [dast-baseline.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/dast-baseline.yml), running weekly on Mondays. The target URL lives in a repository variable, so with nothing set the job scans nothing and passes.
 
 The demo host runs with `DEMO_READ_ONLY` on, rejecting anything but GET, HEAD and OPTIONS, so most of the write risk was already closed. Full was still deferred, because the first two concerns above have nothing to do with writes. Retrieval alone consumes resources, and authentication attempts still trip lockout policy. The third does not vanish either: permitting sandbox scans opens a path that ingests scan results. Full waits for a scan-only instance.
 
@@ -229,4 +229,4 @@ The ZAP report (zap-report.html) already includes priorities, so you can review 
 
 - Full security pipeline integration: [Pipeline Design](./pipeline-design)
 - Continuous security monitoring after deployment: [Monitoring and Automated Remediation](./monitoring)
-- (Optional) Send these results to TRUSCA: [Upload scan results to TRUSCA](./trusca-upload)
+- (Optional) Send these results to BomLens Portal: [Upload scan results to BomLens Portal](./trusca-upload)

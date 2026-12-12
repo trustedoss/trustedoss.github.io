@@ -106,8 +106,8 @@ cosign으로 분리 서명(detached signature)을 만들어 SBOM과 함께 배�
 :::tip 공개 배포 사례: 릴리스 자산으로 첨부하기
 
 위 방법 중 가장 손이 덜 가는 형태는 릴리스에 SBOM 파일을 그대로 붙이는 것입니다. 오픈소스
-프로젝트 TRUSCA 는 릴리스마다 CycloneDX SBOM 을 자산으로 올립니다.
-[v0.20.1 릴리스](https://github.com/trustedoss/trusca/releases/tag/v0.20.1)의 `trusca-0.20.1.cdx.json` 이 그 파일입니다.
+프로젝트 BomLens Portal 은 릴리스마다 CycloneDX SBOM 을 자산으로 올립니다.
+[v0.20.1 릴리스](https://github.com/bomlens/bomlens-portal/releases/tag/v0.20.1)의 `trusca-0.20.1.cdx.json` 이 그 파일입니다.
 
 버전과 파일명이 1:1 로 묶이므로 "이 버전의 구성이 무엇이었나"를 나중에 재현할 수 있고,
 납품처는 별도 요청 없이 내려받을 수 있습니다. 비공개 제품이라면 같은 방식을 사내 아티팩트
@@ -126,7 +126,7 @@ SBOM을 제공하는 것만큼, 외부에서 **납품받는** 소프트웨어의
 - **불일치 대응**: SBOM과 실제 구성이 다르거나 위험이 발견되면 협력사에 공유해 해소를 요구합니다.
 
 받은 SBOM을 취약점 관리에 연결하는 방법은 [5.3 취약점 분석과 대응](../vulnerability/index.md)을,
-상시 운영 검증에는 [TRUSCA](https://github.com/trustedoss/trusca)(받은 SBOM을 받아들여(ingest) 적합성을
+상시 운영 검증에는 [BomLens Portal](https://github.com/bomlens/bomlens-portal)(받은 SBOM을 받아들여(ingest) 적합성을
 채점하고 취약점을 추적하는 self-hosted SCA)를 활용할 수 있습니다.
 
 ---

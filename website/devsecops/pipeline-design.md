@@ -50,18 +50,17 @@ SAST, SCA, 시크릿 탐지, 컨테이너 보안, IaC 보안, DAST 6개 영역�
 아래 `sca` 잡은 syft와 grype를 씁니다. SBOM과 함께 고지문(NOTICE)과 위험 리포트까지 CI에서 만들려면 [BomLens](https://github.com/sktelecom/bomlens)로 바꿀 수 있습니다. `.grype.yaml` 예외 관리를 유지하는 구성은 [SCA: BomLens로 구성하기](./sca#bomlens로-구성하기)에, BomLens 단독 구성은 [30분 Quick CI/CD: BomLens로 구성하기](/ai-coding/cicd-quick#bomlens로-구성하기-선택)에 예시가 있습니다. BomLens는 스캔 컨테이너를 띄우므로 GitLab CI에서는 `docker:dind` 서비스가 필요하고, 첫 실행은 이미지 다운로드로 SCA 잡 소요 시간이 길어집니다.
 :::
 
-### 실제 분할 사례: TRUSCA
+### 실제 분할 사례: BomLens Portal
 
-오픈소스 프로젝트 TRUSCA 는 워크플로우를 스물다섯 개로 나눠 운영합니다. 트리거를 기준으로 보면
+오픈소스 프로젝트 BomLens Portal 은 워크플로우를 스물일곱 개로 나눠 운영합니다. 트리거를 기준으로 보면
 설계 의도가 드러납니다.
 
-| 실행 시점   | 워크플로우                                                                                                                                                                                                                                                                  | 성격                         |
-| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| PR          | [secret-scan](https://github.com/trustedoss/trusca/blob/main/.github/workflows/secret-scan.yml) · [sast](https://github.com/trustedoss/trusca/blob/main/.github/workflows/sast.yml) · [codeql](https://github.com/trustedoss/trusca/blob/main/.github/workflows/codeql.yml) | 빠르게 끝나는 차단 검사      |
-| PR          | [screenshot-size-gate](https://github.com/trustedoss/trusca/blob/main/.github/workflows/screenshot-size-gate.yml) · [ui-gates](https://github.com/trustedoss/trusca/blob/main/.github/workflows/ui-gates.yml)                                                               | 산출물 품질 게이트           |
-| 야간 스케줄 | [sca-self](https://github.com/trustedoss/trusca/blob/main/.github/workflows/sca-self.yml) (07:00) · [ci](https://github.com/trustedoss/trusca/blob/main/.github/workflows/ci.yml) 의 e2e job (04:00)                                                                        | 오래 걸리는 전수 검사        |
-| 30분 주기   | [demo-health-canary](https://github.com/trustedoss/trusca/blob/main/.github/workflows/demo-health-canary.yml)                                                                                                                                                               | 운영 중인 데모 상태 감시     |
-| 주 1회      | [dogfood-scan](https://github.com/trustedoss/trusca/blob/main/.github/workflows/dogfood-scan.yml) (일요일 07:00, 수동 실행도 가능)                                                                                                                                          | 자사 도구로 자기 저장소 스캔 |
+| 실행 시점   | 워크플로우                                                                                                                                                                                                                                                                                 | 성격                         |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------- |
+| PR          | [secret-scan](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/secret-scan.yml) · [sast](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/sast.yml) · [codeql](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/codeql.yml) | 빠르게 끝나는 차단 검사      |
+| PR          | [screenshot-size-gate](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/screenshot-size-gate.yml) · [ui-gates](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/ui-gates.yml)                                                                    | 산출물 품질 게이트           |
+| 야간 스케줄 | [sca-self](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/sca-self.yml) (07:00) · [ci](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/ci.yml) 의 e2e job (04:00)                                                                             | 오래 걸리는 전수 검사        |
+| 주 1회      | [dogfood-scan](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/dogfood-scan.yml) (일요일 07:00, 수동 실행도 가능)                                                                                                                                                    | 자사 도구로 자기 저장소 스캔 |
 
 핵심은 **PR 에 무엇을 넣지 않을지 정한 것**입니다. 시크릿과 SAST 처럼 몇 분 안에 끝나는 검사만
 PR 에 두고, SBOM 재생성이나 종단 테스트처럼 오래 걸리는 것은 야간으로 뺐습니다. PR 이 느려지면
@@ -322,6 +321,6 @@ dast:
 
 ## 다음 단계
 
-- (선택) 검사 결과를 TRUSCA에 모으기: [TRUSCA에 검사 결과 올리기](./trusca-upload)
+- (선택) 검사 결과를 BomLens Portal에 모으기: [BomLens Portal에 검사 결과 올리기](./trusca-upload)
 - 배포 후 지속적 모니터링·자동 패치: [모니터링·자동 교정](./monitoring)
 - ISO/IEC 18974 요구사항 매핑: [ISO 표준 연계](./iso-mapping)

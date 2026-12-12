@@ -223,14 +223,14 @@ as Critical.
 
 :::tip Published examples: intake channel and notices
 
-A procedure that exists only on paper cannot be verified. The open source project TRUSCA publishes
+A procedure that exists only on paper cannot be verified. The open source project BomLens Portal publishes
 both of these in its repository.
 
-- [SECURITY.md](https://github.com/trustedoss/trusca/blob/main/SECURITY.md): the vulnerability intake channel. It puts GitHub
+- [SECURITY.md](https://github.com/bomlens/bomlens-portal/blob/main/SECURITY.md): the vulnerability intake channel. It puts GitHub
   private vulnerability reporting first, offers encrypted email as a fallback, and states plainly
   that unpatched issues must not be filed as public issues. This is what the "publicly visible
   method of inquiry" required by ISO/IEC 5230 §3.2.1 and ISO/IEC 18974 §4.2.1 looks like in practice
-- [NOTICE](https://github.com/trustedoss/trusca/blob/main/NOTICE) and [THIRD_PARTY_NOTICES.md](https://github.com/trustedoss/trusca/blob/main/THIRD_PARTY_NOTICES.md):
+- [NOTICE](https://github.com/bomlens/bomlens-portal/blob/main/NOTICE) and [THIRD_PARTY_NOTICES.md](https://github.com/bomlens/bomlens-portal/blob/main/THIRD_PARTY_NOTICES.md):
   the notices shipped with the distribution, matching the compliance artifacts in 5230 §3.4.1
 
 Borrow the structure, not the contents. The PGP fingerprint in that SECURITY.md is still a

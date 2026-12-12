@@ -179,7 +179,7 @@ Sometimes upstream has not shipped a fix, or the vulnerable code path is never c
 such an entry in `.trivyignore` is legitimate. What makes it illegitimate is leaving no record of
 what was excluded and why, at which point it is indistinguishable from switching the gate off.
 
-The `.trivyignore` in [TRUSCA](https://github.com/trustedoss/trusca) requires each entry to carry:
+The `.trivyignore` in [BomLens Portal](https://github.com/bomlens/bomlens-portal) requires each entry to carry:
 
 - The CVE identifier, the artifact it came from, and the path the scanner reported
 - Upstream fix status: unpatched, or patched but not yet in the bundled release
@@ -264,11 +264,11 @@ jobs:
 
 ## In Practice
 
-TRUSCA runs this layer three ways.
+BomLens Portal runs this layer three ways.
 
-- [dependabot.yml](https://github.com/trustedoss/trusca/blob/main/.github/dependabot.yml): covers npm, pip, docker and github-actions (four ecosystems, six entries)
-- [sca-self.yml](https://github.com/trustedoss/trusca/blob/main/.github/workflows/sca-self.yml): regenerates the SBOM and rescans daily at 07:00 UTC
-- [dogfood-scan.yml](https://github.com/trustedoss/trusca/blob/main/.github/workflows/dogfood-scan.yml): scans its own repository with its own SCA
+- [dependabot.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/dependabot.yml): covers npm, pip, docker and github-actions (four ecosystems, six entries)
+- [sca-self.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/sca-self.yml): regenerates the SBOM and rescans daily at 07:00 UTC
+- [dogfood-scan.yml](https://github.com/bomlens/bomlens-portal/blob/main/.github/workflows/dogfood-scan.yml): scans its own repository with its own SCA
 
 That last workflow defaults to advisory and turns blocking on through a `fail_on_gate` input. That is the
 observe-first, block-later progression implemented literally.
