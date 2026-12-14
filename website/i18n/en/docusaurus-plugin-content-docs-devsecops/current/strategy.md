@@ -80,6 +80,24 @@ Stabilizing one area at a time before moving to the next is the sustainable way 
 
 ---
 
+## Running remediation deadlines (SLA)
+
+A remediation deadline (SLA) is how long a team has to fix a finding. An example of severity-based deadlines is in [SCA: Severity-Based SLA](./sca#severity-based-sla). A deadline holds only when a tool counts the days and sends notices. BomLens Portal counts the deadlines of security check findings as follows.
+
+| Item                     | Behavior                                                                                                         |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Window                   | `SECURITY_FINDING_SLA_DAYS_<CHECK>_<SEVERITY>`; when unset, the check's default, then `VULN_SLA_DAYS_<SEVERITY>` |
+| Secret detection default | 7, 7, 14 and 30 days for Critical, High, Medium and Low                                                          |
+| Start                    | The first time a baseline upload reports the finding; for secrets, the first sighting                            |
+| Deadline                 | Through the last day, in UTC                                                                                     |
+| Reopened finding         | A Fixed finding that comes back keeps its original start, so it can be overdue at once                           |
+| Exception pausing SLA    | The deadline moves later by the number of paused days                                                            |
+| Overdue notice           | Daily at 03:05 UTC, one per project, to the members of the project's group                                       |
+
+Only secret detection has a check default today. The settings are in [Remediation deadlines of findings](https://bomlens.github.io/bomlens-portal/docs/admin-guide/security-check-uploads#finding-sla) of the BomLens Portal administrator guide. To pause a deadline with an exception, see [SCA: Ignore files and BomLens Portal exceptions](./sca#ignore-files-and-bomlens-portal-exceptions).
+
+---
+
 ## Self-study: agents by strategy stage
 
 :::tip Automate each stage of the 5-stage strategy with a Claude Code agent

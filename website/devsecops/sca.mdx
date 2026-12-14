@@ -242,6 +242,19 @@ ignore:
       type: npm
 ```
 
+### 무시 파일과 BomLens Portal 예외
+
+위험을 받아들인 기록을 남기는 자리는 두 곳입니다. 둘은 결과가 남는지가 다릅니다.
+
+| 자리                               | 결과                              | 남는 기록               |
+| ---------------------------------- | --------------------------------- | ----------------------- |
+| 스캐너 무시 파일(`.grype.yaml` 등) | 업로드에서 빠집니다               | 파일 주석과 커밋 이력   |
+| BomLens Portal 예외                | 결과가 남고 **예외**로 표시됩니다 | 사유, 승인자, 마지막 날 |
+
+검사 결과를 BomLens Portal에 근거 업로드(기본 브랜치에서 해결 근거로 인정되는 업로드)로 올린다면 포털 예외를 쓰세요. 무시 파일은 빌드 차단 판정에만 씁니다. 근거 잡에서 무시 파일로 뺀 결과는 포털이 고친 것과 구분하지 못합니다. 그 결과는 해결 처리되거나, 한 번에 많이 빠지면 그룹 관리자의 결정을 기다리는 해결 보류가 됩니다. 업로드용 검사가 저장소의 예외 파일을 적용하지 않는 이유도 같습니다([BomLens Portal에 검사 결과 올리기](./trusca-upload)).
+
+포털 예외의 마지막 날은 기본 180일 이내로 제한됩니다(`SECURITY_FINDING_EXCEPTION_MAX_DAYS`). 예외가 적용되는 동안 조치 기한(SLA)을 멈출지는 요청할 때 직접 선택합니다. 선택하지 않으면 예외가 적용되는 동안에도 조치 기한은 멈추지 않습니다. 요청과 승인 절차는 BomLens Portal 사용자 가이드의 [예외](https://bomlens.github.io/bomlens-portal/ko/docs/user-guide/devsecops-findings#exceptions)에, 근거 잡에서 결과를 빼는 위험과 방어 수단은 [결과 관리 기능의 위협 모델](https://bomlens.github.io/bomlens-portal/ko/docs/admin-guide/findings-workflow-threat-model#key-holder-omits)에 있습니다.
+
 ### Trivy
 
 Aqua Security 가 만드는 또 다른 스캐너입니다. NVD, OSV, GHSA, EPSS, KEV 를 하나로 합친

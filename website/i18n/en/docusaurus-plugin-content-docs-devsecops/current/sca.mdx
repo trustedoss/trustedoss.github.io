@@ -243,6 +243,19 @@ ignore:
       type: npm
 ```
 
+### Ignore files and BomLens Portal exceptions
+
+A risk can be accepted in two places. They differ in whether the finding stays.
+
+| Place                                    | Finding                           | What is recorded                 |
+| ---------------------------------------- | --------------------------------- | -------------------------------- |
+| Scanner ignore file (`.grype.yaml` etc.) | Removed from the upload           | File comments and commit history |
+| BomLens Portal exception                 | Stays, and is marked **Excepted** | Reason, approver, last day       |
+
+If you upload results to BomLens Portal as baseline uploads (the uploads from the default branch that count as evidence of a fix), use portal exceptions. Keep ignore files for the build-blocking decision. A finding an ignore file removes in the baseline job looks to the portal as if it had been fixed: the finding is resolved, or, when many leave at once, the resolutions are held for a Group Admin to decide. This is also why the upload scans do not apply the repository's ignore files ([Upload scan results to BomLens Portal](./trusca-upload)).
+
+A portal exception's last day is limited to 180 days by default (`SECURITY_FINDING_EXCEPTION_MAX_DAYS`). Whether the remediation deadline (SLA) pauses while the exception applies is an explicit choice made in the request. Without it, the deadline keeps running while the exception applies. The request and approval steps are in [Exceptions](https://bomlens.github.io/bomlens-portal/docs/user-guide/devsecops-findings#exceptions) of the BomLens Portal user guide, and the risk of leaving findings out of the baseline job, with its defenses, is in the [threat model of the findings workflow](https://bomlens.github.io/bomlens-portal/docs/admin-guide/findings-workflow-threat-model#key-holder-omits).
+
 ### Trivy
 
 An alternative scanner, from Aqua Security. It ships a single database that merges NVD, OSV, GHSA,
