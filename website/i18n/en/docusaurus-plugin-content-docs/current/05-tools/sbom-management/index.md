@@ -131,6 +131,14 @@ becomes your product's risk.
 - **Handle mismatches**: if the SBOM differs from the actual composition or a risk is found, share
   it with the supplier and require resolution.
 
+For example, a CycloneDX 1.6 SBOM can identify the product supplier (`metadata.supplier`)
+while leaving out the supplier of an individual library (`components[].supplier`).
+If the contract requires a supplier for each component, ask for evidence by package name
+and version. Avoid copying the product supplier's name to every component.
+
+> Which organization supplied `demo-two@1.0.0`? Please share a distribution record that
+> confirms this. If you cannot identify the supplier, please explain why.
+
 To connect a received SBOM to vulnerability management, see
 [5.3 Vulnerability Analysis and Response](../vulnerability/index.md); for continuous operational
 verification, [BomLens Portal](https://github.com/bomlens/bomlens-portal) (a self-hosted SCA that ingests a
